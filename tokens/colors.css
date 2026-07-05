@@ -1,0 +1,149 @@
+/* ============================================================
+   Figma Weave — Color tokens  (LIGHT-first, matches weave.figma.com)
+   ------------------------------------------------------------
+   The site is a cool light-gray canvas with a faint blueprint
+   grid, huge BLACK neo-grotesque headlines, and one signature
+   highlighter YELLOW-LIME accent (black text sits on it). Black
+   is an inverse surface (announcement bar, footer, pills). Color
+   otherwise comes from full-bleed AI imagery, not the chrome.
+
+   NOTE: exact hexes are reconstructed from reference screenshots
+   (the site CSS/CDN were not reachable from this sandbox). The
+   accent in particular — please confirm the precise yellow.
+   ============================================================ */
+
+:root {
+  /* ---- Neutral ramp: white → near-black ---- */
+  --white:    #FFFFFF;
+  --paper:    #FFFFFF;          /* white sections */
+  --canvas:   #E8EAEF;          /* cool light-gray ground (with grid) */
+  --canvas-2: #EEF0F4;
+  --gray-50:  #F4F5F7;
+  --gray-100: #E8EAEF;
+  --gray-200: #D7DAE1;          /* hairline / dividers */
+  --gray-300: #BCC0C9;          /* "to Tool" disabled gray */
+  --gray-400: #989DA7;
+  --gray-500: #6C707A;          /* muted text */
+  --gray-600: #494C54;          /* secondary text */
+  --gray-700: #2C2E33;
+  --ink-900:  #15161A;
+  --ink:      #0B0B0D;          /* headlines / primary text */
+  --black:    #000000;          /* announcement bar, footer */
+
+  /* ---- Signature accent — pale highlighter yellow ---- */
+  --accent:          #F7FF9E;
+  --accent-hover:    #EEFA84;
+  --accent-press:    #E2EC66;
+  --accent-contrast: #0B0B0D;   /* black text on yellow */
+  --accent-soft:     rgba(247, 255, 158, 0.45);
+  --accent-line:     #E0EC84;   /* accent border on light */
+
+  /* ---- Inverse surfaces (black) ---- */
+  --inverse-bg:      #0B0B0D;
+  --inverse-surface: #16171B;
+  --inverse-text:    #FFFFFF;
+  --inverse-muted:   #A8ACB4;
+  --inverse-line:    rgba(255, 255, 255, 0.12);
+
+  /* ---- Hairlines / overlays on light ---- */
+  --line-faint:  rgba(11, 11, 13, 0.06);
+  --line:        rgba(11, 11, 13, 0.10);
+  --line-strong: rgba(11, 11, 13, 0.18);
+  --grid-line:   rgba(36, 46, 78, 0.07);   /* blueprint grid */
+  --overlay-dn:  rgba(11, 11, 13, 0.04);   /* hover tint on light */
+  --node-port:   #0B0B0D;                  /* node connector dots */
+  --node-edge:   rgba(11, 11, 13, 0.22);   /* connector lines */
+
+  /* ---- Spectrum — for AI imagery / tags only, NOT chrome ---- */
+  --spectrum-violet:  #7B5BFF;
+  --spectrum-blue:    #2E8DFF;
+  --spectrum-cyan:    #2BD9D0;
+  --spectrum-lime:    #B6F23C;
+  --spectrum-amber:   #FFB23E;
+  --spectrum-coral:   #FF6B5E;
+  --spectrum-magenta: #F45CC8;
+
+  /* ---- Status ---- */
+  --success: #2BA85F;
+  --warning: #C98A12;
+  --danger:  #E5484D;
+  --info:    #2E8DFF;
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in components.
+     ============================================================ */
+  --bg:             var(--canvas);
+  --bg-grid:        var(--canvas);   /* pair with the grid background util */
+  --surface:        var(--paper);
+  --surface-raised: var(--paper);
+  --surface-sunken: var(--gray-50);
+  --surface-soft:   var(--canvas-2);
+
+  --border:         var(--line);
+  --border-soft:    var(--line-faint);
+  --border-strong:  var(--line-strong);
+
+  --text:           var(--ink);
+  --text-secondary: var(--gray-600);
+  --text-muted:     var(--gray-500);
+  --text-subtle:    var(--gray-400);
+  --text-inverse:   var(--white);
+  --text-on-accent: var(--accent-contrast);
+
+  --focus-ring:     var(--ink);
+}
+
+/* ============================================================
+   GRID BACKGROUND — the blueprint grid behind hero/feature areas.
+   Apply .weave-grid (or copy the background) to a light surface.
+   ============================================================ */
+.weave-grid {
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  background-position: -1px -1px;
+}
+
+/* ============================================================
+   ACCENT VARIATIONS — the canonical brand accent is the yellow
+   above. These are exploration-only alternates; set data-accent.
+   ============================================================ */
+:root[data-accent="yellow"], [data-accent="yellow"] {
+  --accent: #F7FF9E; --accent-hover: #EEFA84; --accent-press: #E2EC66;
+  --accent-contrast: #0B0B0D; --accent-soft: rgba(247,255,158,0.45); --accent-line:#E0EC84;
+}
+:root[data-accent="acid"], [data-accent="acid"] {        /* greener, punchier */
+  --accent: #C9F94B; --accent-hover: #BBF033; --accent-press: #A6DB22;
+  --accent-contrast: #0B0B0D; --accent-soft: rgba(201,249,75,0.40); --accent-line:#A9DE2E;
+}
+:root[data-accent="violet"], [data-accent="violet"] {    /* alt direction */
+  --accent: #7B5BFF; --accent-hover: #6748E6; --accent-press: #573BD0;
+  --accent-contrast: #FFFFFF; --accent-soft: rgba(123,91,255,0.18); --accent-line:#7B5BFF;
+}
+
+/* ============================================================
+   DARK THEME — optional inverse (footer, hero takeovers, the app).
+   Set data-theme="dark".
+   ============================================================ */
+:root[data-theme="dark"], [data-theme="dark"] {
+  --bg:             var(--inverse-bg);
+  --surface:        var(--inverse-surface);
+  --surface-raised: #1E1F24;
+  --surface-sunken: #000000;
+  --surface-soft:   #16171B;
+
+  --line-faint:  rgba(255,255,255,0.06);
+  --line:        rgba(255,255,255,0.12);
+  --line-strong: rgba(255,255,255,0.20);
+  --grid-line:   rgba(255,255,255,0.06);
+  --border: var(--line); --border-soft: var(--line-faint); --border-strong: var(--line-strong);
+  --node-port:   #FFFFFF; --node-edge: rgba(255,255,255,0.28);
+
+  --text:           #FFFFFF;
+  --text-secondary: #D4D6DB;
+  --text-muted:     #A8ACB4;
+  --text-subtle:    #7C7F87;
+  --text-inverse:   var(--ink);
+}

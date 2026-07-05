@@ -1,0 +1,17 @@
+/* ============================================================
+   Figma Weave — Webfonts
+   ------------------------------------------------------------
+   The marketing site uses a licensed neutral grotesque for
+   display + text and a technical mono for node / code labels.
+   Until the real font files are supplied, we substitute the
+   closest Google Fonts (FLAGGED — see readme.md > Typography):
+
+     Display / Text  →  Hanken Grotesk   (Aeonik / Neue Montreal-like)
+     Alt display     →  Space Grotesk    (techier, node-graph mood)
+     Mono            →  JetBrains Mono   (UI / node / code labels)
+
+   Loaded from Google Fonts. For production, self-host .woff2 and
+   replace this @import with local @font-face rules.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..800;1,300..700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');

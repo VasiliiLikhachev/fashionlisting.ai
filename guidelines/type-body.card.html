@@ -1,0 +1,27 @@
+<!-- @dsCard group="Type" viewport="700x290" name="Headings & body" subtitle="Heading ramp + readable body / caption." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 26px; -webkit-font-smoothing: antialiased; }
+  .line { display:flex; align-items:baseline; gap:18px; padding:7px 0; border-bottom:1px solid var(--border-soft); }
+  .spec { font-family:var(--font-mono); font-size:11px; color:var(--text-subtle); width:104px; flex:none; }
+  .h-2 { font: var(--heading-2); letter-spacing:var(--tracking-tight); }
+  .h-3 { font: var(--heading-3); }
+  .h-4 { font: var(--heading-4); }
+  .body-lg { font: var(--body-lg); color: var(--text-secondary); max-width:420px; }
+  .body { font: var(--body); color: var(--text-muted); max-width:420px; }
+  .cap { font: var(--caption); color: var(--text-subtle); text-transform:uppercase; letter-spacing:var(--tracking-caps); }
+</style>
+</head>
+<body>
+  <div class="line"><span class="spec">heading-2 · 38</span><span class="h-2">Real numbers, not percentages</span></div>
+  <div class="line"><span class="spec">heading-3 · 30</span><span class="h-3">How it works</span></div>
+  <div class="line"><span class="spec">heading-4 · 24</span><span class="h-4">Swimwear &amp; Lingerie</span></div>
+  <div class="line"><span class="spec">body-lg · 18</span><span class="body-lg">Every product gets several image versions before we ship the final one.</span></div>
+  <div class="line" style="border:0"><span class="spec">caption · 12</span><span class="cap">Full-cycle image agency for fast fashion</span></div>
+</body>
+</html>

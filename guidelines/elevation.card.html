@@ -1,0 +1,27 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Elevation" subtitle="Soft low-contrast shadows lift white off the gray canvas." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 30px 24px; -webkit-font-smoothing: antialiased; }
+  .row { display:flex; gap:26px; flex-wrap:wrap; align-items:center; }
+  .u { text-align:center; }
+  .box { width:104px; height:74px; background:var(--surface); border:1px solid var(--border-soft);
+         border-radius:var(--radius-lg); }
+  .lab { display:block; font-family:var(--font-mono); font-size:10px; color:var(--text-muted); margin-top:12px; }
+  .acc { background:var(--accent); border:0; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="u"><div class="box" style="box-shadow:var(--shadow-xs)"></div><span class="lab">xs</span></div>
+    <div class="u"><div class="box" style="box-shadow:var(--shadow-sm)"></div><span class="lab">sm</span></div>
+    <div class="u"><div class="box" style="box-shadow:var(--shadow-md)"></div><span class="lab">md</span></div>
+    <div class="u"><div class="box" style="box-shadow:var(--shadow-lg)"></div><span class="lab">lg</span></div>
+    <div class="u"><div class="box acc" style="box-shadow:var(--shadow-xl)"></div><span class="lab">xl</span></div>
+  </div>
+</body>
+</html>

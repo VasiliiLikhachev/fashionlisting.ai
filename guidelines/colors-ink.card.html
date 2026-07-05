@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x200" name="Neutral ramp" subtitle="White → near-black. Light canvas, black ink." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 22px; -webkit-font-smoothing: antialiased; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw { width: 92px; }
+  .chip { height: 64px; border-radius: var(--radius-md); box-shadow: var(--ring-inset); }
+  .name { font: var(--mono-label); color: var(--text-muted); margin-top: 8px; display: block; }
+  .hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--white)"></div><span class="name">white<br><span class="hex">#FFFFFF</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--canvas)"></div><span class="name">canvas<br><span class="hex">#E8EAEF</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--gray-200)"></div><span class="name">gray-200<br><span class="hex">#D7DAE1</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--gray-400)"></div><span class="name">gray-400<br><span class="hex">#989DA7</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--gray-500)"></div><span class="name">gray-500<br><span class="hex">#6C707A</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--gray-700)"></div><span class="name">gray-700<br><span class="hex">#2C2E33</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><span class="name">ink<br><span class="hex">#0B0B0D</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--black)"></div><span class="name">black<br><span class="hex">#000000</span></span></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Spectrum — category tags" subtitle="Optional hues for category tags / data viz — not the core chrome." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 22px; -webkit-font-smoothing: antialiased; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw { width: 86px; }
+  .chip { height: 56px; border-radius: var(--radius-md); box-shadow: var(--ring-inset); }
+  .name { font: var(--mono-label); color: var(--text-muted); margin-top: 8px; display: block; }
+  .tags { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+  .tag { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:var(--radius-pill);
+         background: var(--surface); border:1px solid var(--border); box-shadow:var(--shadow-xs);
+         font:var(--weight-medium) 13px var(--font-text); }
+  .dot { width:8px; height:8px; border-radius:50%; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--spectrum-violet)"></div><span class="name">violet</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-blue)"></div><span class="name">blue</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-cyan)"></div><span class="name">cyan</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-lime)"></div><span class="name">lime</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-amber)"></div><span class="name">amber</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-coral)"></div><span class="name">coral</span></div>
+    <div class="sw"><div class="chip" style="background:var(--spectrum-magenta)"></div><span class="name">magenta</span></div>
+  </div>
+  <div class="tags">
+    <span class="tag"><span class="dot" style="background:var(--spectrum-violet)"></span>Womenswear</span>
+    <span class="tag"><span class="dot" style="background:var(--spectrum-blue)"></span>Footwear</span>
+    <span class="tag"><span class="dot" style="background:var(--spectrum-cyan)"></span>Denim</span>
+    <span class="tag"><span class="dot" style="background:var(--spectrum-amber)"></span>Swimwear</span>
+    <span class="tag"><span class="dot" style="background:var(--spectrum-coral)"></span>Editorial</span>
+  </div>
+</body>
+</html>

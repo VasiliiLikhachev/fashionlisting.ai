@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Aimage — вайрфрейм лендинга</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, Arial, sans-serif; background: #f0f0f0; color: #1a1a1a; }
+
+  .label {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    background: rgba(255,255,255,0.85);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .needinfo {
+    color: #c0392b;
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  .section {
+    position: relative;
+    border-bottom: 2px dashed #ccc;
+    padding: 40px 60px;
+  }
+
+  .section-tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999;
+    margin-bottom: 8px;
+  }
+
+  /* HERO */
+  .hero {
+    background: repeating-linear-gradient(45deg, #2c2c2c, #2c2c2c 20px, #383838 20px, #383838 40px);
+    color: #fff;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+  }
+  .hero-content { max-width: 700px; }
+  .hero h1 {
+    font-size: 46px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .hero .accent { color: #f2c94c; }
+  .hero p.sub {
+    font-size: 18px;
+    color: #ddd;
+    margin-bottom: 24px;
+    max-width: 500px;
+  }
+  .cta-btn {
+    display: inline-block;
+    background: #f2c94c;
+    color: #1a1a1a;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 4px;
+    width: fit-content;
+  }
+  .trusted {
+    margin-top: 36px;
+    font-size: 12px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .stats-bar {
+    background: #1c2a4a;
+    display: flex;
+    justify-content: space-around;
+    padding: 28px 20px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+    color: #fff;
+    min-width: 150px;
+    margin: 8px;
+  }
+  .stat .num {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f2c94c;
+  }
+  .stat .desc {
+    font-size: 12px;
+    color: #ccd;
+    margin-top: 4px;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    text-align: center;
+    padding: 50px 20px 30px;
+  }
+  .section-header h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .section-header p {
+    color: #555;
+    font-size: 15px;
+  }
+
+  /* PAIRS */
+  .pair {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    padding: 50px 60px;
+    flex-wrap: wrap;
+  }
+  .pair.reverse { flex-direction: row-reverse; }
+  .pair-visual {
+    flex: 1;
+    min-width: 320px;
+    background: #d8d8d8;
+    border: 2px dashed #aaa;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    border-radius: 6px;
+  }
+  .pair-text {
+    flex: 1;
+    min-width: 320px;
+  }
+  .pair-text h3 {
+    font-size: 26px;
+    margin-bottom: 14px;
+  }
+  .pair-text p.lead {
+    color: #444;
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .checklist {
+    list-style: none;
+  }
+  .checklist li {
+    background: #fdf6e3;
+    border-left: 4px solid #f2c94c;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    border-radius: 3px;
+  }
+  .badge-overlay {
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* CASES */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 20px 60px 60px;
+  }
+  .case-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .case-img {
+    height: 140px;
+    background: repeating-linear-gradient(135deg, #e0e0e0, #e0e0e0 10px, #ececec 10px, #ececec 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+  }
+  .case-body { padding: 14px; }
+  .case-body h4 { font-size: 15px; margin-bottom: 6px; }
+  .case-body .ctr-change {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1c2a4a;
+    margin: 6px 0;
+  }
+  .case-body .ctr-change span { color: #c0392b; font-size: 13px; font-weight: 400; }
+
+  /* PORTFOLIO GRID */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    padding: 20px 60px 60px;
+  }
+  .portfolio-item {
+    aspect-ratio: 3/4;
+    background: repeating-linear-gradient(45deg, #ddd, #ddd 12px, #e8e8e8 12px, #e8e8e8 24px);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    padding: 8px;
+  }
+
+  /* PROCESS */
+  .process-steps {
+    display: flex;
+    gap: 16px;
+    padding: 30px 60px 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .step {
+    flex: 1;
+    min-width: 160px;
+    max-width: 200px;
+    text-align: center;
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #1c2a4a;
+    color: #f2c94c;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+  }
+  .step h4 { font-size: 14px; margin-bottom: 6px; }
+  .step p { font-size: 12px; color: #666; }
+
+  /* CONTACT */
+  .contact {
+    background: #1c2a4a;
+    color: #fff;
+    padding: 60px;
+    text-align: center;
+  }
+  .contact h2 { font-size: 28px; margin-bottom: 12px; }
+  .contact-form {
+    max-width: 420px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .contact-form .field {
+    background: rgba(255,255,255,0.08);
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 13px;
+    color: #ccd;
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="section hero">
+  <span class="label">Блок 1 — Hero</span>
+  <div class="hero-content">
+    <h1>Full-cycle image agency for fast fashion.<br>We grow <span class="accent">CTR by 3x</span><br>on apparel and footwear</h1>
+    <p class="sub">We just happen to be really good at A/B testing.</p>
+    <div class="cta-btn">See case studies</div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="num" data-target="3156">0</div><div class="desc">images delivered last month</div></div>
+  <div class="stat"><div class="num" data-target="280">0</div><div class="desc">A/B tests run last month</div></div>
+  <div class="stat"><div class="num" data-target="125">0</div><div class="desc">products with CTR more than doubled</div></div>
+</div>
+
+<script>
+function animateCounters() {
+  document.querySelectorAll('.stat .num[data-target]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'), 10);
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+const statsBar = document.querySelector('.stats-bar');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCounters();
+      observer.disconnect();
+    }
+  });
+}, { threshold: 0.4 });
+observer.observe(statsBar);
+</script>
+
+<!-- SECTION HEADER -->
+<div class="section section-header" style="border-bottom: 2px dashed #ccc;">
+  <span class="label">Блок 2 — заголовок секции</span>
+  <h2>We specialize in growing CTR and CR for any apparel and footwear listing</h2>
+  <p>100% focused on fashion. From any photo to a live product page.</p>
+</div>
+
+<!-- PAIR 1 -->
+<div class="section pair">
+  <span class="label">Пара 1</span>
+  <div class="pair-visual">
+    Галерея / слайдер: один товар, несколько вариантов генерации<br><br><b>(ключевой блок — контент есть)</b>
+    <div class="badge-overlay">up to 15 variants</div>
+  </div>
+  <div class="pair-text">
+    <h3>We don't guess — we test</h3>
+    <p class="lead">Every product gets several image versions before we ship the final one.</p>
+    <ul class="checklist">
+      <li>We make several variants per product and test which one wins</li>
+      <li>Full-cycle production — you never touch the generation</li>
+      <li>We handle hard categories too — swimwear and lingerie, where most AI tools lose quality</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PAIR 2 -->
+<div class="section pair reverse">
+  <span class="label">Пара 2</span>
+  <div class="pair-visual">
+    Коллаж готовых результатов с подписанными цифрами CTR по категориям
+  </div>
+  <div class="pair-text">
+    <h3>Real numbers, not "nice-looking percentages"</h3>
+    <p class="lead">2,170 products in full-cycle production, up to 15 generations each.</p>
+    <ul class="checklist">
+      <li>Exact CTR figures by category (1.5% → 4.5%) — not a rounded "2x"</li>
+      <li>throughput claim — phrasing not finalized</li>
+      <li>third point — candidate: we work from any source photo, even a phone shot</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PAIR 3 -->
+<div class="section pair">
+  <span class="label">Пара 3</span>
+  <div class="pair-visual">
+    До/после — сильная категория (купальники / нижнее белье)<br><br><b>(контент есть)</b>
+  </div>
+  <div class="pair-text">
+    <h3>AI handles the scale, our experts handle the result</h3>
+    <p class="lead">Generation plus a human review wherever it actually changes the outcome.</p>
+    <ul class="checklist">
+      <li>AI generates models and variants at volume</li>
+      <li>final human review — confirm with Sergei</li>
+      <li>Full set of assets for CTR testing, not a single photo</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CASES -->
+<div class="section" style="padding-bottom:0;">
+  <span class="label">Блок 3 — кейсы по категориям</span>
+  <div class="section-header" style="padding-top:10px;">
+    <h2>Results by category</h2>
+  </div>
+</div>
+<div class="cases">
+  <div class="case-card">
+    <div class="case-img">photo: t-shirt before/after</div>
+    <div class="case-body">
+      <h4>T-shirts</h4>
+      <div class="ctr-change">1.5% → 4.5%</div>
+      <span>подтвердить точность у Серёжи</span>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img">photo: swimwear before/after</div>
+    <div class="case-body">
+      <h4>Swimwear / Lingerie</h4>
+      <div class="ctr-change">? strong lift</div>
+      <span>нужна точная цифра</span>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img">photo: jeans before/after</div>
+    <div class="case-body">
+      <h4>Jeans / Bottoms</h4>
+      <div class="ctr-change">no data yet</div>
+      <span>цифр не было</span>
+    </div>
+  </div>
+  <div class="case-card">
+    <div class="case-img">photo: dress before/after</div>
+    <div class="case-body">
+      <h4>Dresses</h4>
+      <div class="ctr-change">no data yet</div>
+      <span>цифр не было</span>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div class="section" style="padding-bottom:0;">
+  <span class="label">Блок 4 — портфолио по категориям</span>
+  <div class="section-header" style="padding-top:10px;">
+    <h2>Portfolio</h2>
+    <p>Apparel, footwear, and swimwear/lingerie as a separate highlight</p>
+  </div>
+</div>
+<div class="portfolio-grid">
+  <div class="portfolio-item">Women's apparel</div>
+  <div class="portfolio-item">Men's apparel</div>
+  <div class="portfolio-item">Footwear</div>
+  <div class="portfolio-item">Swimwear / Lingerie</div>
+  <div class="portfolio-item">Jeans / Bottoms</div>
+  <div class="portfolio-item">Dresses</div>
+  <div class="portfolio-item">+ more — pick best from what was sent</div>
+  <div class="portfolio-item">+ more</div>
+</div>
+
+<!-- PROCESS -->
+<div class="section" style="padding-bottom:0;">
+  <span class="label">Блок 5 — как мы работаем</span>
+  <div class="section-header" style="padding-top:10px;">
+    <h2>How it works</h2>
+  </div>
+</div>
+<div class="process-steps">
+  <div class="step"><div class="step-num">1</div><h4>Brief & photo</h4><p>Any quality works, fit is what matters</p></div>
+  <div class="step"><div class="step-num">2</div><h4>AI model</h4><p>We build the model and base angles</p></div>
+  <div class="step"><div class="step-num">3</div><h4>CTR variants</h4><p>Several versions to test</p></div>
+  <div class="step"><div class="step-num">4</div><h4>Client testing</h4><p>Pick the winning variant</p></div>
+  <div class="step"><div class="step-num">5</div><h4>Final files</h4><p>Ready for your platform</p></div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+  <span class="label" style="background:rgba(255,255,255,0.15); color:#fff;">Блок 6 — контакт</span>
+  <h2>Start a conversation</h2>
+  
+  <div class="contact-form">
+    <div class="field">Name</div>
+    <div class="field">Email</div>
+    <div class="field">Catalog size</div>
+    <div class="field">When do you want to start</div>
+    <div class="cta-btn" style="align-self:center; margin-top:8px;">Send</div>
+  </div>
+</div>
+
+<footer>Structural wireframe — no final visual style. Grey blocks = placeholders, red italics = "нужна информация" (info needed).</footer>
+
+</body>
+</html>

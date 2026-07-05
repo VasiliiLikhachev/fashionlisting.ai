@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Accent — canonical & alternates" subtitle="Yellow is the brand. Acid / violet are exploration only." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 22px; -webkit-font-smoothing: antialiased; }
+  .row { display:flex; gap:16px; align-items:flex-start; }
+  .opt { text-align:center; }
+  .pill { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:var(--radius-pill);
+          background:var(--accent); color:var(--text-on-accent); font:var(--weight-semibold) 14px var(--font-text); }
+  .lab { display:block; margin-top:10px; font:var(--mono-label); color:var(--text-muted); }
+  .canon { font:var(--caption); color:var(--text-subtle); margin-top:4px; display:block; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="opt" data-accent="yellow"><span class="pill">Start Now</span><span class="lab">yellow</span><span class="canon">canonical</span></div>
+    <div class="opt" data-accent="acid"><span class="pill">Start Now</span><span class="lab">acid</span></div>
+    <div class="opt" data-accent="violet"><span class="pill">Start Now</span><span class="lab">violet</span></div>
+  </div>
+</body>
+</html>

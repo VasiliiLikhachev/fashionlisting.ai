@@ -1,0 +1,44 @@
+<!-- @dsCard group="Brand" viewport="700x300" name="Image tile & case card" subtitle="Variant tile with mono caption + winner badge; case card with CTR." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; color: var(--text); font-family: var(--font-text); padding: 24px;
+         -webkit-font-smoothing: antialiased;
+         background-color: var(--canvas);
+         background-image:
+           linear-gradient(var(--grid-line) 1px, transparent 1px),
+           linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+         background-size: 44px 44px; display:flex; gap:40px; align-items:flex-start; }
+
+  .node { position:relative; }
+  .nlabel { font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tracking-caps); text-transform:uppercase; margin-bottom:8px; }
+  .nlabel b { color:var(--ink); font-weight:600; } .nlabel span { color:var(--text-subtle); }
+  .tile { width:170px; height:200px; border-radius:var(--radius-tile); box-shadow:var(--shadow-md);
+          background:
+            radial-gradient(120% 120% at 30% 15%, #efdce0, transparent 55%),
+            radial-gradient(120% 120% at 85% 90%, #dde3ea, transparent 55%),
+            linear-gradient(160deg, #e7ddd6, #c4cdd6); position:relative; }
+  .port { position:absolute; width:11px; height:11px; border-radius:50%; background:var(--white);
+          border:1.5px solid var(--node-port); top:50%; }
+  .port.l { left:-6px; } .port.r { right:-6px; }
+
+  .card { width:210px; background:var(--surface); border-radius:var(--radius-card); overflow:hidden;
+          box-shadow:var(--shadow-md); }
+  .card .head { background:var(--accent); color:var(--ink); padding:12px 16px; font:var(--weight-bold) 14px var(--font-display); }
+  .card .pad { padding:14px 16px; font:var(--body-sm); color:var(--text-secondary); line-height:1.5; }
+</style>
+</head>
+<body>
+  <div class="node">
+    <div class="nlabel"><b>VARIANT 02</b>&nbsp;&nbsp;<span>WINNER</span></div>
+    <div class="tile"><span class="port l"></span><span class="port r"></span></div>
+  </div>
+  <div class="card">
+    <div class="head">T-SHIRTS · CTR</div>
+    <div class="pad">1.5% → 4.5% after testing several generated variants and shipping the winner.</div>
+  </div>
+</body>
+</html>

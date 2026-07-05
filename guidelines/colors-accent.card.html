@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x210" name="Signature accent" subtitle="Highlighter yellow-lime — black text on it. The brand color." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-text);
+         padding: 22px; -webkit-font-smoothing: antialiased; }
+  .row { display: flex; gap: 10px; align-items: flex-end; }
+  .sw { width: 96px; }
+  .chip { height: 60px; border-radius: var(--radius-md); box-shadow: var(--ring-inset); }
+  .name { font: var(--mono-label); color: var(--text-muted); margin-top: 8px; display: block; }
+  .hex { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); }
+  .cta { display:inline-flex; align-items:center; gap:8px; margin-left: 14px;
+         padding: var(--pad-button); background: var(--accent); color: var(--text-on-accent); border: 0;
+         border-radius: var(--radius-pill); font: var(--weight-semibold) 14px var(--font-text); }
+  .cta:hover { background: var(--accent-hover); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:var(--accent)"></div><span class="name">accent<br><span class="hex">#F7FF9E</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-hover)"></div><span class="name">hover<br><span class="hex">#EEFA84</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--accent-press)"></div><span class="name">press<br><span class="hex">#E2EC66</span></span></div>
+    <div class="sw"><div class="chip" style="background:var(--ink)"></div><span class="name">on-accent<br><span class="hex">#0B0B0D</span></span></div>
+    <button class="cta">Start Now</button>
+  </div>
+</body>
+</html>

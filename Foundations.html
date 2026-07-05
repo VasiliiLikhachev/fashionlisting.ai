@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AImage — Foundations</title>
+<link rel="stylesheet" href="./styles.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-text); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: var(--container-wide); margin: 0 auto; padding: 0 var(--gutter-lg); }
+  .grid-bg { background-color: var(--canvas);
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px; background-position: -1px -1px; }
+
+  .nav { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between;
+         padding: 14px var(--gutter-lg); background: rgba(232,234,239,0.72); -webkit-backdrop-filter: var(--blur-md); backdrop-filter: var(--blur-md);
+         border-bottom: 1px solid var(--border-soft); }
+  .brand { display: inline-flex; align-items: center; padding: 7px 12px; background: var(--ink); color: var(--white);
+           border-radius: 7px; font: var(--weight-bold) 17px var(--font-display); letter-spacing: -0.03em; }
+  .nav .links { display: flex; gap: 26px; align-items: center; }
+  .nav a { color: var(--ink); text-decoration: none; font: var(--weight-medium) 12px var(--font-text); text-transform: uppercase; letter-spacing: 0.07em; }
+  .nav a:hover { color: var(--text-muted); }
+  .nav a.brand, .nav a.brand:hover { color: var(--white); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 0; cursor: pointer; text-decoration: none;
+          border-radius: var(--radius-pill); background: var(--accent); color: var(--ink); font: var(--weight-semibold) 12px var(--font-text);
+          text-transform: uppercase; letter-spacing: 0.07em; transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
+  .pill:hover { background: var(--accent-hover); } .pill:active { transform: translateY(1px); }
+  .pill.solid { background: var(--ink); color: var(--white); } .pill.ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-strong); }
+
+  .hero { padding: 72px 0 88px; }
+  .eyebrow { font: var(--mono-label); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); }
+  .hero h1 { margin: 18px 0 0; max-width: 14ch; font: var(--weight-bold) clamp(54px, 8vw, 120px)/0.92 var(--font-display); letter-spacing: var(--tracking-tighter); }
+  .hero .hl { background: var(--accent); padding: 0 .12em; border-radius: 8px; }
+  .hero p { margin: 26px 0 0; max-width: 520px; font: var(--weight-medium) 19px/1.45 var(--font-text); color: var(--gray-600); }
+  .hero .row { display: flex; gap: 12px; margin-top: 32px; }
+
+  section { padding: var(--section-y-sm) 0; }
+  .sec-white { background: var(--paper); } .sec-dark { background: var(--ink); color: var(--white); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; gap: 20px; }
+  .sec-head h2 { margin: 0; font: var(--heading-1); letter-spacing: var(--tracking-tight); }
+  .sec-head .k { font: var(--mono-label); color: var(--text-subtle); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+
+  .ramp { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; }
+  .ramp .c { height: 84px; border-radius: var(--radius-md); box-shadow: var(--ring-inset); display: flex; align-items: flex-end; }
+  .ramp .c span { font: var(--mono-label); padding: 8px; }
+  .acc-row { display: flex; gap: 14px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+  .acc-chip { width: 120px; height: 60px; border-radius: var(--radius-md); box-shadow: var(--ring-inset); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .stat { border-left: 1px solid var(--inverse-line); padding-left: 22px; }
+  .stat .num { font: var(--weight-bold) clamp(40px,5vw,64px)/1 var(--font-display); letter-spacing: var(--tracking-tight); color: var(--accent); }
+  .stat .desc { margin-top: 10px; font: var(--body-sm); color: var(--inverse-muted); max-width: 22ch; }
+
+  .type-stack > div { padding: 14px 0; border-bottom: 1px solid var(--border-soft); display: flex; align-items: baseline; gap: 22px; }
+  .type-stack .kk { font-family: var(--font-mono); font-size: 11px; color: var(--text-subtle); width: 110px; flex: none; }
+  .t-d { font: var(--display-2); letter-spacing: var(--tracking-tighter); }
+  .t-h { font: var(--heading-1); letter-spacing: var(--tracking-tight); }
+  .t-h3 { font: var(--heading-3); }
+  .t-body { font: var(--body-lg); color: var(--text-secondary); max-width: 540px; }
+  .t-mono { font: var(--weight-medium) 14px var(--font-mono); color: var(--ink); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tile { position: relative; aspect-ratio: 3/4; border-radius: var(--radius-tile); box-shadow: var(--shadow-md); overflow: hidden; }
+  .tile::after { content: attr(data-cap); position: absolute; left: 10px; bottom: 9px; font-family: var(--font-mono);
+                 font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(11,11,13,.5); }
+  .warm { background: linear-gradient(150deg,#efe2d6,#c4ab95); } .cool { background: linear-gradient(150deg,#dde3ea,#9aa6b8); }
+  .rose { background: linear-gradient(150deg,#efdce0,#b894a4); } .sage { background: linear-gradient(150deg,#dde6df,#93ab9c); }
+
+  footer { background: var(--ink); color: var(--white); padding: 72px 0; }
+  footer .big { font: var(--weight-bold) clamp(30px,4vw,52px)/1.05 var(--font-display); letter-spacing: var(--tracking-tight); }
+  footer .big .y { background: var(--accent); color: var(--ink); padding: 0 10px; border-radius: 7px; }
+  footer .meta { margin-top: 24px; color: var(--inverse-muted); font: var(--body-sm); }
+  .note { color: var(--text-subtle); font: var(--caption); margin-top: 10px; }
+  .sec-dark .note { color: var(--inverse-muted); }
+</style>
+</head>
+<body data-accent="yellow">
+  <nav class="nav">
+    <a class="brand" href="#top">AImage</a>
+    <div class="links">
+      <a href="#color">Color</a>
+      <a href="#type">Type</a>
+      <a href="#surfaces">Surfaces</a>
+      <a class="pill" href="ui_kits/website/index.html">View landing</a>
+    </div>
+  </nav>
+
+  <header class="hero grid-bg" id="top">
+    <div class="wrap">
+      <div class="eyebrow">Design System · Foundations</div>
+      <h1>The <span class="hl">AImage</span> visual system</h1>
+      <p>A bright, technical canvas for a full-cycle fashion image agency — bold black type, a blueprint grid, one highlighter-yellow accent, and image tiles that let the work do the talking.</p>
+      <div class="row">
+        <a class="pill" href="ui_kits/website/index.html">View the landing →</a>
+        <a class="pill ghost" href="#color">Browse tokens</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sec-dark" id="stats">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num">3,156</div><div class="desc">images delivered last month</div></div>
+        <div class="stat"><div class="num">280</div><div class="desc">A/B tests run last month</div></div>
+        <div class="stat"><div class="num">125</div><div class="desc">products with CTR more than doubled</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="color" class="grid-bg">
+    <div class="wrap">
+      <div class="sec-head"><h2>Color</h2><span class="k">light · ink · yellow</span></div>
+      <div class="ramp">
+        <div class="c" style="background:var(--white)"><span style="color:var(--ink)">white</span></div>
+        <div class="c" style="background:var(--canvas)"><span style="color:var(--ink)">canvas</span></div>
+        <div class="c" style="background:var(--gray-200)"><span style="color:var(--ink)">200</span></div>
+        <div class="c" style="background:var(--gray-400)"><span style="color:var(--white)">400</span></div>
+        <div class="c" style="background:var(--gray-500)"><span style="color:var(--white)">500</span></div>
+        <div class="c" style="background:var(--gray-700)"><span style="color:var(--white)">700</span></div>
+        <div class="c" style="background:var(--ink)"><span style="color:var(--white)">ink</span></div>
+        <div class="c" style="background:var(--black)"><span style="color:var(--white)">black</span></div>
+      </div>
+      <div class="acc-row">
+        <div class="acc-chip" style="background:var(--accent)"></div>
+        <div class="acc-chip" style="background:var(--accent-hover)"></div>
+        <button class="pill">See case studies</button>
+        <button class="pill solid">Start a conversation</button>
+        <span style="font:var(--body-sm);color:var(--text-muted)">Signature accent — black text on highlighter yellow <code>#F7FF9E</code>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="type" class="sec-white">
+    <div class="wrap">
+      <div class="sec-head"><h2>Typography</h2><span class="k">Hanken Grotesk · JetBrains Mono</span></div>
+      <div class="type-stack">
+        <div><span class="kk">display-2</span><span class="t-d">We don't guess — we test</span></div>
+        <div><span class="kk">heading-1</span><span class="t-h">We grow CTR &amp; CR for fashion listings</span></div>
+        <div><span class="kk">heading-3</span><span class="t-h3">Results by category</span></div>
+        <div><span class="kk">body-lg</span><span class="t-body">Every product gets several image versions before we ship the final one — full-cycle, so you never touch the generation.</span></div>
+        <div style="border:0"><span class="kk">mono</span><span class="t-mono">VARIANT 02 · WINNER · CTR 1.5% → 4.5%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="surfaces" class="grid-bg">
+    <div class="wrap">
+      <div class="sec-head"><h2>Image tiles</h2><span class="k">3:4 · 14px radius · mono caption</span></div>
+      <div class="tiles">
+        <div class="tile warm" data-cap="Womenswear"></div>
+        <div class="tile cool" data-cap="Footwear"></div>
+        <div class="tile rose" data-cap="Swimwear"></div>
+        <div class="tile sage" data-cap="Denim"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="big">AI scale <span class="y">+</span> a human eye</div>
+      <div class="meta">AImage — Design System · Foundations. Full-cycle image agency for fast fashion.</div>
+      <div class="note">Colors, fonts, and imagery are reconstructions/placeholders — see <code>readme.md</code> § Caveats. Confirm the exact yellow + real fonts/logo + real photos to finalize.</div>
+    </div>
+  </footer>
+</body>
+</html>

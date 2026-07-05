@@ -1,0 +1,87 @@
+/* ============================================================
+   Figma Weave — Typography tokens
+   ------------------------------------------------------------
+   One BOLD neutral neo-grotesque carries display + text (the live
+   site reads like Aeonik / Helvetica Now — substituted here with
+   Hanken Grotesk, FLAGGED in readme). Display is huge, heavy and
+   tracked tight; a technical mono labels nodes / model IDs.
+   ============================================================ */
+
+:root {
+  /* ---- Families ---- */
+  --font-display: 'Hanken Grotesk', 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-text:    'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Weights ---- */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-extra:    800;
+
+  /* ---- Type scale (px) — marketing-grade display range ---- */
+  --text-2xs:  11px;
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+  --text-4xl:  48px;
+  --text-5xl:  62px;
+  --text-6xl:  80px;
+  --text-7xl:  104px;
+
+  /* ---- Line heights ---- */
+  --leading-none:    1;
+  --leading-tight:   1.08;
+  --leading-snug:    1.2;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* ---- Letter spacing (display runs tight) ---- */
+  --tracking-tighter: -0.045em;
+  --tracking-tight:   -0.03em;
+  --tracking-normal:  -0.01em;
+  --tracking-wide:    0.02em;
+  --tracking-caps:    0.08em;   /* eyebrows / overlines */
+
+  /* ============================================================
+     ROLE TOKENS  — shorthand bundles (font / size / line / track)
+     ============================================================ */
+  --display-hero:  var(--weight-bold) var(--text-7xl)/var(--leading-none) var(--font-display);
+  --display-1:     var(--weight-bold) var(--text-6xl)/var(--leading-tight) var(--font-display);
+  --display-2:     var(--weight-bold) var(--text-5xl)/var(--leading-tight) var(--font-display);
+  --heading-1:     var(--weight-bold) var(--text-4xl)/var(--leading-tight) var(--font-display);
+  --heading-2:     var(--weight-bold) var(--text-3xl)/var(--leading-snug) var(--font-display);
+  --heading-3:     var(--weight-semibold) var(--text-2xl)/var(--leading-snug) var(--font-display);
+  --heading-4:     var(--weight-semibold) var(--text-xl)/var(--leading-snug) var(--font-display);
+  --title:         var(--weight-medium) var(--text-lg)/var(--leading-snug) var(--font-text);
+  --body-lg:       var(--weight-regular) var(--text-md)/var(--leading-relaxed) var(--font-text);
+  --body:          var(--weight-regular) var(--text-base)/var(--leading-normal) var(--font-text);
+  --body-sm:       var(--weight-regular) var(--text-sm)/var(--leading-normal) var(--font-text);
+  --caption:       var(--weight-regular) var(--text-xs)/var(--leading-normal) var(--font-text);
+  --mono-label:    var(--weight-medium) var(--text-xs)/var(--leading-normal) var(--font-mono);
+}
+
+/* ============================================================
+   TYPE VARIATIONS — set data-type on an ancestor to swap the
+   display/text families. (Exploration of the marketing voice.)
+   ============================================================ */
+:root[data-type="grotesk"], [data-type="grotesk"] {
+  --font-display: 'Hanken Grotesk', system-ui, sans-serif;
+  --font-text:    'Hanken Grotesk', system-ui, sans-serif;
+}
+:root[data-type="space"], [data-type="space"] {           /* techier, node-graph mood */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-text:    'Hanken Grotesk', system-ui, sans-serif;
+}
+:root[data-type="mono-display"], [data-type="mono-display"] {  /* engineered / terminal */
+  --font-display: 'JetBrains Mono', ui-monospace, monospace;
+  --font-text:    'Hanken Grotesk', system-ui, sans-serif;
+  --tracking-tight: -0.01em;
+}

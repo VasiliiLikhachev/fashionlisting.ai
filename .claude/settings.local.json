@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(vercel --version)",
+      "Bash(python -m http.server 3000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/)",
+      "Bash(python -m http.server 8080)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8080/)",
+      "Bash(curl:*)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill /F /PID 48852 /PID 39120)",
+      "Bash(python -m http.server 8081)",
+      "Bash(vercel --yes)",
+      "Bash(du -sh /c/Users/lihac/Downloads/1builds/Aimage/*)",
+      "Bash(taskkill /F /FI \"IMAGENAME eq vercel.exe\")",
+      "Bash(taskkill /F /FI \"IMAGENAME eq node.exe\" /FI \"WINDOWTITLE eq *vercel*\")",
+      "Bash(pkill -f \"vercel\")",
+      "Bash(pkill -f \"vercel --yes\")",
+      "Bash(du -sh \"/c/Users/lihac/Downloads/1builds/Aimage/ui_kits/website/images/hero-\"*)",
+      "Bash(awk '{sum += $1} END {print sum \"K total hero images\"}')",
+      "Bash(du -sh \"/c/Users/lihac/Downloads/1builds/Aimage/ui_kits/website/images/\"*)"
+    ]
+  }
+}

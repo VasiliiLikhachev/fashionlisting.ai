@@ -1,0 +1,654 @@
+<!-- @dsCard group="Website" viewport="1320x820" name="AImage — Landing" subtitle="Full-cycle image agency for fast fashion. Built from the wireframe in the AImage style." -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AImage — Full-cycle image agency for fast fashion</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-text);
+         -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+  .grid-bg {
+    background-color: var(--canvas);
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 44px 44px; background-position: -1px -1px;
+  }
+  .eyebrow { font: var(--mono-label); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); }
+  .hl { background: var(--accent); padding: 0 .14em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .placeholder-note { font-family: var(--font-mono); font-size: 10px; letter-spacing: .04em; color: var(--text-subtle); }
+
+  /* ---- Image placeholders (swap for real fashion photos) ---- */
+  .ph { position: relative; border-radius: var(--radius-tile); overflow: hidden; background: var(--gray-200); }
+  .ph::after { content: attr(data-cap); position: absolute; left: 10px; bottom: 9px; font-family: var(--font-mono);
+               font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: rgba(11,11,13,.5); }
+  .ph.warm { background: linear-gradient(150deg, #efe2d6, #d9c3b4 60%, #b9a48f); }
+  .ph.cool { background: linear-gradient(150deg, #dde3ea, #b9c2cf 60%, #9aa6b8); }
+  .ph.rose { background: linear-gradient(150deg, #efdce0, #d8b8c2 60%, #b894a4); }
+  .ph.sage { background: linear-gradient(150deg, #dde6df, #b7c8bb 60%, #93ab9c); }
+  .ph.dim  { background: linear-gradient(150deg, #2a2c31, #16171b); }
+  .ph.dim::after { color: rgba(255,255,255,.42); }
+  .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph:has(img)::after { display: none; }
+
+  /* ---- Nav ---- */
+  .nav { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; align-items: center; justify-content: space-between;
+         padding: 14px 40px; background: rgba(232,234,239,0.72); -webkit-backdrop-filter: var(--blur-md); backdrop-filter: var(--blur-md);
+         border-bottom: 1px solid var(--border-soft); }
+  .brand { display: inline-flex; align-items: center; padding: 7px 12px; background: var(--ink); color: var(--white);
+           border-radius: 7px; font: var(--weight-bold) 17px var(--font-display); letter-spacing: -0.03em; }
+  .nav .links { display: flex; gap: 26px; align-items: center; }
+  .nav a { color: var(--ink); text-decoration: none; font: var(--weight-medium) 12px var(--font-text);
+           text-transform: uppercase; letter-spacing: 0.07em; }
+  .nav a:hover { color: var(--text-muted); }
+  .nav a.brand, .nav a.brand:hover { color: var(--white); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border: 0; cursor: pointer;
+          border-radius: var(--radius-pill); background: var(--accent); color: var(--ink);
+          font: var(--weight-semibold) 12px var(--font-text); text-transform: uppercase; letter-spacing: 0.07em;
+          transition: transform var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); text-decoration: none; }
+  .pill:hover { background: var(--accent-hover); } .pill:active { transform: translateY(1px); }
+  .pill.solid { background: var(--ink); color: var(--white); } .pill.solid:hover { background: var(--gray-700); }
+  .pill.lg { padding: 15px 28px; font-size: 13px; }
+
+  /* ---- Hero ---- */
+  .hero { padding: 76px 0 64px; }
+  .hero h1 { margin: 0; max-width: 16ch; font: var(--weight-bold) clamp(44px, 6.4vw, 92px)/0.98 var(--font-display);
+             letter-spacing: var(--tracking-tighter); }
+  .hero .sub { margin: 26px 0 0; max-width: 460px; font: var(--weight-medium) 20px/1.4 var(--font-text); color: var(--gray-600); }
+  .hero .actions { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
+  .hero .actions .meta { font: var(--body-sm); color: var(--text-muted); }
+
+  /* ---- Hero before/after compare ---- */
+  @property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr 0.92fr; gap: 52px; align-items: center; }
+  .ba { width: 100%; max-width: 520px; margin-inline: auto; }
+  .ba-card { position: relative; aspect-ratio: 4/5; border-radius: var(--radius-tile); overflow: hidden;
+             box-shadow: var(--shadow-lg); --pos: 50%; cursor: ew-resize; touch-action: none;
+             user-select: none; -webkit-user-select: none; transition: --pos .45s var(--ease-out);
+             background: linear-gradient(150deg,#dde3ea,#b9c2cf 60%,#9aa6b8); }
+  .ba-layer { position: absolute; inset: 0; }
+  .ba-layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ba-before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: linear-gradient(150deg,#efe2d6,#d9c3b4 60%,#b9a48f); }
+  .ba-divider { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; transform: translateX(-1px);
+                background: var(--paper); box-shadow: 0 0 0 1px rgba(11,11,13,.08); z-index: 2; pointer-events: none; }
+  .ba-handle { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 46px; height: 46px;
+               border-radius: 50%; background: var(--paper); box-shadow: var(--shadow-md); display: grid; place-items: center;
+               color: var(--ink); font-size: 16px; font-weight: 700; }
+  .ba-tag { position: absolute; font: var(--weight-bold) 10px var(--font-mono); letter-spacing: .08em;
+            text-transform: uppercase; padding: 5px 9px; border-radius: var(--radius-pill); pointer-events: none; }
+  .ba-tag-before { left: 12px; bottom: 12px; background: rgba(11,11,13,.6); color: #fff; }
+  .ba-tag-after  { right: 12px; top: 12px; background: var(--accent); color: var(--ink); }
+  .ba-note { margin-top: 12px; text-align: center; }
+  .ba-note code { font-family: var(--font-mono); color: var(--text-muted); }
+
+  /* ---- Hero visual: marquee (B) / wall (A) ---- */
+  .hero-vis { margin-top: 50px; }
+  .vhead { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .vhead .eyebrow b { color: var(--ink); font-weight: 600; }
+  .winbadge { position: absolute; top: 10px; left: 10px; z-index: 2; background: var(--accent); color: var(--ink);
+              font: var(--weight-bold) 10px var(--font-mono); letter-spacing: .06em; padding: 4px 8px; border-radius: 5px; text-transform: uppercase; }
+
+  /* B — two-lane marquee (full-bleed) */
+  .marquee { display: none; flex-direction: column; gap: 14px; overflow: hidden;
+             -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+                     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  body[data-hero="marquee"] .marquee { display: flex; }
+  .lane { overflow: hidden; }
+  .lane .track { display: flex; gap: 14px; width: max-content; will-change: transform; }
+  .lane .track .ph { width: 216px; aspect-ratio: 3/4; flex: none; box-shadow: var(--shadow-sm); }
+  .lane-a .track { animation: mq-left var(--mq-a, 56s) linear infinite; }
+  .lane-b .track { animation: mq-right var(--mq-b, 70s) linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes mq-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+  @keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .lane .track { animation: none !important; } }
+
+  /* A — variant wall (asymmetric mosaic) */
+  .wall { display: none; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 168px; gap: 14px; }
+  body[data-hero="wall"] .wall { display: grid; }
+  .wall .ph { box-shadow: var(--shadow-sm); }
+  .wall .ph.big  { grid-column: span 2; grid-row: span 2; outline: 3px solid var(--accent); outline-offset: -3px; }
+  .wall .ph.tall { grid-row: span 2; }
+
+  /* ---- Scroll reveal ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal] { opacity: 0; transform: translateY(24px); filter: blur(6px);
+      transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), filter .7s cubic-bezier(.16,1,.3,1); }
+    .js [data-reveal].in { opacity: 1; transform: none; filter: none; }
+    .js [data-stagger] > * { opacity: 0; transform: translateY(20px); filter: blur(5px);
+      transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1), filter .6s cubic-bezier(.16,1,.3,1);
+      transition-delay: calc(var(--i, 0) * 70ms); }
+    .js [data-stagger].in > * { opacity: 1; transform: none; filter: none; }
+  }
+  @media print { [data-reveal], [data-stagger] > * { opacity: 1 !important; transform: none !important; filter: none !important; } }
+
+  /* ---- Tweaks panel ---- */
+  .tweaks { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 236px; background: var(--paper);
+            border: 1px solid var(--border-soft); border-radius: var(--radius-card); box-shadow: var(--shadow-lg); padding: 14px; }
+  .tweaks[hidden] { display: none; }
+  .tweaks-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
+  .tweaks-h span { font: var(--weight-bold) 13px var(--font-display); letter-spacing: -0.01em; }
+  .tweaks-x { all: unset; cursor: pointer; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 6px; color: var(--text-muted); }
+  .tweaks-x:hover { background: var(--surface-soft); color: var(--ink); }
+  .tweaks-row { margin-bottom: 12px; } .tweaks-row:last-child { margin-bottom: 0; }
+  .tweaks-row > label { display: block; font: var(--mono-label); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); margin-bottom: 7px; }
+  .seg { display: flex; gap: 4px; background: var(--surface-soft); border-radius: var(--radius-pill); padding: 3px; }
+  .seg button { all: unset; flex: 1; text-align: center; cursor: pointer; padding: 7px 6px; border-radius: var(--radius-pill);
+                font: var(--weight-semibold) 11px var(--font-text); color: var(--text-muted); transition: background var(--dur-fast) var(--ease-out); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+  /* ---- Stats (inverse) ---- */
+  .stats { background: var(--ink); color: var(--white); }
+  .stats .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 56px 0; }
+  .stat { border-left: 1px solid var(--inverse-line); padding-left: 22px; }
+  .stat .num { font: var(--weight-bold) clamp(40px, 5vw, 64px)/1 var(--font-display); letter-spacing: var(--tracking-tight); color: var(--accent); }
+  .stat .desc { margin-top: 10px; font: var(--body-sm); color: var(--inverse-muted); max-width: 22ch; }
+
+  /* ---- Section header ---- */
+  .sec-head { text-align: center; padding: 88px 0 8px; }
+  .sec-head h2 { margin: 0 auto; max-width: 20ch; font: var(--weight-bold) clamp(30px, 4vw, 52px)/1.05 var(--font-display); letter-spacing: var(--tracking-tight); }
+  .sec-head p { margin: 18px auto 0; max-width: 46ch; font: var(--body-lg); color: var(--text-muted); }
+
+  /* ---- Pairs ---- */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 0; }
+  .pair.reverse .pair-visual { order: 2; }
+  .pair-visual { position: relative; }
+  .pair-visual .ph { aspect-ratio: 4/3; box-shadow: var(--shadow-md); width: 100%; height: 100%; }
+  .pair-visual .badge { position: absolute; bottom: 16px; left: 16px; background: var(--paper); color: var(--ink);
+                        padding: 8px 14px; border-radius: var(--radius-pill); font: var(--weight-semibold) 13px var(--font-text); box-shadow: var(--shadow-md); }
+  .pair-text h3 { margin: 0; font: var(--heading-1); letter-spacing: var(--tracking-tight); }
+  .pair-text .lead { margin: 16px 0 22px; font: var(--body-lg); color: var(--text-secondary); }
+  .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--paper);
+                  border: 1px solid var(--border-soft); border-radius: var(--radius-md); box-shadow: var(--shadow-xs);
+                  font: var(--body); color: var(--text-secondary); }
+  .checklist .ck { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--ink);
+                   display: grid; place-items: center; font: var(--weight-bold) 13px var(--font-text); margin-top: 1px; }
+  .checklist li.pending { background: transparent; border-style: dashed; color: var(--text-muted); }
+  .checklist li.pending .ck { background: var(--gray-200); color: var(--text-subtle); }
+
+  /* ---- Cases ---- */
+  .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 36px; }
+  .case { background: var(--paper); border: 1px solid var(--border-soft); border-radius: var(--radius-card); overflow: hidden;
+          box-shadow: var(--shadow-sm); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  .case:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .case .split { display: grid; grid-template-columns: 1fr 1fr; height: 150px; }
+  .case .split .ph { border-radius: 0; height: 100%; }
+  .case .body { padding: 16px; }
+  .case h4 { margin: 0 0 8px; font: var(--heading-4); }
+  .case .ctr { font: var(--weight-bold) 22px var(--font-display); letter-spacing: var(--tracking-tight); }
+  .case .ctr .up { background: var(--accent); padding: 0 8px; border-radius: 6px; }
+  .chip-pending { display: inline-block; margin-top: 6px; font: var(--weight-medium) 11px var(--font-mono); text-transform: uppercase; letter-spacing: .05em;
+                  color: var(--text-subtle); background: var(--surface-soft); border: 1px dashed var(--border); padding: 4px 9px; border-radius: var(--radius-pill); }
+
+  /* ---- Portfolio ---- */
+  .portfolio { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 36px; }
+  .portfolio .ph { aspect-ratio: 3/4; box-shadow: var(--shadow-sm); }
+  .portfolio .ph.span { grid-row: span 1; }
+
+  /* ---- Process ---- */
+  .process { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; padding-top: 44px; }
+  .step { text-align: left; }
+  .step .num { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--accent);
+               font: var(--weight-bold) 18px var(--font-display); display: grid; place-items: center; margin-bottom: 16px; }
+  .step h4 { margin: 0 0 6px; font: var(--heading-4); font-size: 17px; }
+  .step p { margin: 0; font: var(--body-sm); color: var(--text-muted); }
+  .step + .step { position: relative; }
+  .step + .step::before { content: ''; position: absolute; top: 23px; left: -10px; width: 8px; height: 1.5px; background: var(--node-edge); }
+
+  /* ---- Contact (inverse) ---- */
+  .contact { background: var(--ink); color: var(--white); }
+  .contact .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 88px 0; align-items: start; }
+  .contact h2 { margin: 0; font: var(--weight-bold) clamp(34px,4.4vw,58px)/1.02 var(--font-display); letter-spacing: var(--tracking-tight); }
+  .contact .y { background: var(--accent); color: var(--ink); padding: 0 10px; border-radius: 7px; }
+  .contact .lead { margin: 20px 0 0; font: var(--body-lg); color: var(--inverse-muted); max-width: 32ch; }
+  .form { display: flex; flex-direction: column; gap: 12px; }
+  .form .field { display: flex; flex-direction: column; gap: 7px; }
+  .form label { font: var(--mono-label); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--inverse-muted); }
+  .form input, .form select { all: unset; padding: 14px 16px; border-radius: var(--radius-md);
+          background: var(--inverse-surface); border: 1px solid var(--inverse-line); color: var(--white); font: var(--body); }
+  .form input:focus, .form select:focus { border-color: var(--accent); }
+  .form input::placeholder { color: #6b6e76; }
+  .form .send { margin-top: 8px; align-self: flex-start; }
+
+  /* ---- Footer ---- */
+  footer { background: var(--black); color: var(--white); padding: 48px 0; }
+  footer .frow { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer .meta { color: var(--inverse-muted); font: var(--body-sm); }
+
+  @media (max-width: 880px) {
+    .wall { grid-template-columns: repeat(2, 1fr); }
+    .lane .track .ph { width: 160px; }
+    .tweaks { left: 12px; right: 12px; bottom: 12px; width: auto; }
+    .hero-grid { grid-template-columns: 1fr; gap: 34px; }
+    .ba { max-width: 420px; }
+    .pair, .contact .inner { grid-template-columns: 1fr; gap: 28px; }
+    .pair.reverse .pair-visual { order: 0; }
+    .stats .row, .cases, .portfolio, .process { grid-template-columns: repeat(2, 1fr); }
+    .nav .links a { display: none; }
+  }
+</style>
+</head>
+<body data-hero="marquee">
+  <template id="__bundler_thumbnail" data-bg-color="#e8eaef">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#e8eaef"/>
+      <rect x="420" y="296" width="360" height="208" rx="30" fill="#0b0b0d"/>
+      <text x="600" y="432" font-family="Arial, Helvetica, sans-serif" font-size="118" font-weight="800" fill="#ffffff" text-anchor="middle">AImage</text>
+      <rect x="470" y="524" width="260" height="34" rx="9" fill="#eaff66"/>
+    </svg>
+  </template>
+  <nav class="nav">
+    <a class="brand" href="#top">AImage</a>
+    <div class="links">
+      <a href="#how">Approach</a>
+      <a href="#cases">Cases</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+      <a class="pill" href="#cases">See case studies</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero grid-bg" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+      <div class="eyebrow">Full-cycle image agency · fast fashion</div>
+      <h1 style="margin-top:20px">We drive <span class="hl">CTR&nbsp;to&nbsp;target</span> on apparel and footwear listings</h1>
+      <p class="sub">We just happen to be really good at A/B testing.</p>
+      <div class="actions">
+        <a class="pill lg" href="#cases">See case studies</a>
+        <a class="pill solid lg" href="#contact">Start a conversation</a>
+        <span class="meta">100% focused on fashion</span>
+      </div>
+      </div>
+
+      <div class="ba" data-reveal>
+        <div class="ba-card" id="baCard">
+          <div class="ba-layer ba-after"><img src="images/hero-after.png" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-after">After</span></div>
+          <div class="ba-layer ba-before"><img src="images/hero-before.png" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-before">Before</span></div>
+          <div class="ba-divider"><div class="ba-handle">⟷</div></div>
+        </div>
+        <div class="ba-note placeholder-note">drag to compare · drop <code>hero-before.png</code> / <code>hero-after.png</code></div>
+      </div>
+
+    </div>
+
+    <div class="hero-vis" data-reveal>
+      <div class="wrap"><div class="vhead">
+        <span class="eyebrow"><b>ONE PRODUCT</b> &nbsp;·&nbsp; SEVERAL GENERATED VARIANTS &nbsp;·&nbsp; WE SHIP THE WINNER</span>
+        <span class="placeholder-note">placeholder tiles — drop real renders</span>
+      </div></div>
+
+      <!-- B · two-lane marquee (full-bleed) -->
+      <div class="marquee">
+        <div class="lane lane-a"><div class="track">
+          <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool win" data-cap="Variant 02"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+          <div class="ph rose" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool win" data-cap="Variant 02"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+          <div class="ph rose" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
+        </div></div>
+        <div class="lane lane-b"><div class="track">
+          <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 09"><img src="images/hero-09.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 10"><img src="images/hero-10.png" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 11"><img src="images/hero-11.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 12"><img src="images/hero-12.png" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 09"><img src="images/hero-09.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 10"><img src="images/hero-10.png" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 11"><img src="images/hero-11.png" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 12"><img src="images/hero-12.png" alt="" onerror="this.remove()"></div>
+        </div></div>
+      </div>
+
+      <!-- A · variant wall -->
+      <div class="wrap"><div class="wall" data-stagger>
+        <div class="ph cool big" data-cap="Winner"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+        <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
+        <div class="ph rose tall" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
+        <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
+        <div class="ph cool tall" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
+      </div></div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="row" data-stagger>
+        <div class="stat"><div class="num" data-target="3156">0</div><div class="desc">images delivered last month</div></div>
+        <div class="stat"><div class="num" data-target="280">0</div><div class="desc">A/B tests run last month</div></div>
+        <div class="stat"><div class="num" data-target="125">0</div><div class="desc">products with CTR more than doubled</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION HEADER -->
+  <section id="how">
+    <div class="wrap sec-head" data-reveal>
+      <h2>We grow CTR &amp; CR for any apparel and footwear listing</h2>
+      <p>100% focused on fashion. From any photo to a live product page.</p>
+    </div>
+
+    <!-- PAIR 1 · we test -->
+    <div class="wrap pair" data-reveal>
+      <div class="pair-visual">
+        <div class="ph rose" data-cap="Gallery · variants per product"><img src="images/pair-test.jpg" alt="" onerror="this.remove()"></div>
+        <span class="badge">up to 15 variants</span>
+      </div>
+      <div class="pair-text">
+        <h3>We don't guess — we test</h3>
+        <p class="lead">Every product ships in several image versions — the market picks the winner.</p>
+        <ul class="checklist">
+          <li><span class="ck">✓</span>Several variants per product — we test which one wins</li>
+          <li><span class="ck">✓</span>Turned around in a day — on the experience of 10,000+ listings</li>
+          <li><span class="ck">✓</span>Built to your brand book, not generic AI output</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAIR 2 · hard categories (new) -->
+    <div class="wrap pair reverse" data-reveal>
+      <div class="pair-visual">
+        <div class="ph rose" data-cap="Before / after · swimwear &amp; lingerie"><img src="images/hard-category.jpg" alt="" onerror="this.remove()"></div>
+        <span class="badge">swimwear &amp; lingerie</span>
+      </div>
+      <div class="pair-text">
+        <h3>We win the hard categories</h3>
+        <p class="lead">Swimwear and lingerie — where most AI tools lose quality. That's exactly where we're strongest.</p>
+        <ul class="checklist">
+          <li><span class="ck">✓</span>Realistic skin and fabric where generic tools break down</li>
+          <li><span class="ck">✓</span>Proven before / after on the toughest SKUs</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAIR 3 · real numbers -->
+    <div class="wrap pair" data-reveal>
+      <div class="pair-visual">
+        <div class="ph cool" data-cap="Results collage · CTR by category"><img src="images/results.jpg" alt="" onerror="this.remove()"></div>
+      </div>
+      <div class="pair-text">
+        <h3>Real numbers, not nice-looking percentages</h3>
+        <p class="lead">2,170 products in full-cycle production, up to 15 generations each.</p>
+        <ul class="checklist">
+          <li><span class="ck">✓</span>Exact CTR figures by category — e.g. <strong>1.5% → 4.5%</strong>, not a rounded “2×”</li>
+          <li class="pending"><span class="ck">·</span>Throughput claim — phrasing not finalized</li>
+          <li class="pending"><span class="ck">·</span>We work from any source photo, even a phone shot — to confirm</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAIR 4 · trust -->
+    <div class="wrap pair reverse" data-reveal>
+      <div class="pair-visual">
+        <div class="ph warm" data-cap="Brand work · catalog at scale"><img src="images/trust.jpg" alt="" onerror="this.remove()"></div>
+        <span class="badge">10,000+ listings</span>
+      </div>
+      <div class="pair-text">
+        <h3>Trusted with the catalog, not just a photo</h3>
+        <p class="lead">10,000+ listings produced for fashion brands — shipped to your standard, every time.</p>
+        <ul class="checklist">
+          <li><span class="ck">✓</span>10,000+ listings shipped across fashion catalogs</li>
+          <li><span class="ck">✓</span>We listen — revisions until the listing performs</li>
+          <li><span class="ck">✓</span>A full asset set for CTR testing, not a single photo</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases">
+    <div class="wrap sec-head" style="padding-bottom:0" data-reveal>
+      <h2>Results by category</h2>
+    </div>
+    <div class="wrap">
+      <div class="cases" data-stagger>
+        <div class="case">
+          <div class="split"><div class="ph cool" data-cap="before"><img src="images/case-tshirts-before.jpg" alt="" onerror="this.remove()"></div><div class="ph warm" data-cap="after"><img src="images/case-tshirts-after.jpg" alt="" onerror="this.remove()"></div></div>
+          <div class="body"><h4>T-shirts</h4><div class="ctr">1.5% → <span class="up">4.5%</span></div></div>
+        </div>
+        <div class="case">
+          <div class="split"><div class="ph rose" data-cap="before"><img src="images/case-swim-before.jpg" alt="" onerror="this.remove()"></div><div class="ph rose" data-cap="after"><img src="images/case-swim-after.jpg" alt="" onerror="this.remove()"></div></div>
+          <div class="body"><h4>Swimwear / Lingerie</h4><div class="ctr">Strong lift</div><span class="chip-pending">figure pending</span></div>
+        </div>
+        <div class="case">
+          <div class="split"><div class="ph cool" data-cap="before"><img src="images/case-jeans-before.jpg" alt="" onerror="this.remove()"></div><div class="ph cool" data-cap="after"><img src="images/case-jeans-after.jpg" alt="" onerror="this.remove()"></div></div>
+          <div class="body"><h4>Jeans / Bottoms</h4><span class="chip-pending">data pending</span></div>
+        </div>
+        <div class="case">
+          <div class="split"><div class="ph sage" data-cap="before"><img src="images/case-dresses-before.jpg" alt="" onerror="this.remove()"></div><div class="ph warm" data-cap="after"><img src="images/case-dresses-after.jpg" alt="" onerror="this.remove()"></div></div>
+          <div class="body"><h4>Dresses</h4><span class="chip-pending">data pending</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section>
+    <div class="wrap sec-head" style="padding-bottom:0" data-reveal>
+      <h2>Portfolio</h2>
+      <p>Apparel, footwear, and swimwear / lingerie as a separate highlight.</p>
+    </div>
+    <div class="wrap">
+      <div class="portfolio" data-stagger>
+        <div class="ph warm" data-cap="Women's apparel"><img src="images/portfolio-womens.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph cool" data-cap="Men's apparel"><img src="images/portfolio-mens.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Footwear"><img src="images/portfolio-footwear.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Swimwear / Lingerie"><img src="images/portfolio-swimwear.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph cool" data-cap="Jeans / Bottoms"><img src="images/portfolio-jeans.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph warm" data-cap="Dresses"><img src="images/portfolio-dresses.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Outerwear"><img src="images/portfolio-outerwear.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Editorial"><img src="images/portfolio-editorial.jpg" alt="" onerror="this.remove()"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap sec-head" style="padding-bottom:0" data-reveal>
+      <h2>How it works</h2>
+    </div>
+    <div class="wrap">
+      <div class="process" data-stagger>
+        <div class="step"><div class="num">1</div><h4>Brief &amp; photo</h4><p>Any quality works — fit is what matters.</p></div>
+        <div class="step"><div class="num">2</div><h4>AI model</h4><p>We build the model and base angles.</p></div>
+        <div class="step"><div class="num">3</div><h4>CTR variants</h4><p>Several versions to test.</p></div>
+        <div class="step"><div class="num">4</div><h4>Client testing</h4><p>Pick the winning variant.</p></div>
+        <div class="step"><div class="num">5</div><h4>Final files</h4><p>Ready for your platform.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap inner" data-reveal>
+      <div>
+        <h2>Start a <span class="y">conversation</span></h2>
+        <p class="lead">Tell us your catalog size and timeline. We'll come back with a plan and sample variants.</p>
+      </div>
+      <form class="form" onsubmit="return false">
+        <div class="field"><label>Name</label><input placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input placeholder="you@brand.com" type="email"></div>
+        <div class="field"><label>Catalog size</label><input placeholder="e.g. 500 SKUs"></div>
+        <div class="field"><label>When do you want to start</label>
+          <select><option>As soon as possible</option><option>This month</option><option>This quarter</option><option>Just exploring</option></select>
+        </div>
+        <button class="pill lg send" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TWEAKS -->
+  <div class="tweaks" id="tweaks" hidden>
+    <div class="tweaks-h"><span>Tweaks</span><button class="tweaks-x" id="tweaksX" aria-label="Close">✕</button></div>
+    <div class="tweaks-row">
+      <label>Hero layout</label>
+      <div class="seg" id="segHero">
+        <button data-v="marquee">Marquee</button>
+        <button data-v="wall">Wall</button>
+      </div>
+    </div>
+    <div class="tweaks-row">
+      <label>Marquee speed</label>
+      <div class="seg" id="segSpeed">
+        <button data-v="slow">Slow</button>
+        <button data-v="medium">Medium</button>
+        <button data-v="fast">Fast</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap frow">
+      <span class="brand">AImage</span>
+      <span class="meta">Full-cycle image agency for fast fashion · © 2026</span>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nums = document.querySelectorAll('.stat .num[data-target]');
+    function fmt(n) { return n.toLocaleString('en-US'); }
+    function setFinal() { nums.forEach(function (el) { el.textContent = fmt(+el.dataset.target); }); }
+    // Baseline: real values are always shown (count-up is progressive enhancement).
+    setFinal();
+    if (reduce) return;
+    var done = false;
+    function animate() {
+      if (done) return; done = true;
+      nums.forEach(function (el) {
+        var target = +el.dataset.target, dur = 1400, start = performance.now();
+        function tick(now) {
+          var p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(eased * target));
+          if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+      });
+    }
+    var bar = document.querySelector('.stats');
+    function inView() { var r = bar.getBoundingClientRect(); return r.top < innerHeight * 0.85 && r.bottom > 0; }
+    if (inView()) { animate(); return; }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { animate(); io.disconnect(); } });
+      }, { threshold: 0.35 });
+      io.observe(bar);
+    }
+    window.addEventListener('scroll', function onScroll() {
+      if (inView()) { animate(); window.removeEventListener('scroll', onScroll); }
+    }, { passive: true });
+    setTimeout(function () { if (!done) setFinal(); }, 2500);
+  })();
+  </script>
+  <script>
+  (function () {
+    /* defaults — host rewrites this block on tweak */
+    var TWEAKS = /*EDITMODE-BEGIN*/{
+      "hero": "marquee",
+      "marqueeSpeed": "slow"
+    }/*EDITMODE-END*/;
+
+    var SPEED = { slow: ['78s', '98s'], medium: ['56s', '70s'], fast: ['36s', '46s'] };
+
+    function syncSeg(id, v) {
+      var seg = document.getElementById(id); if (!seg) return;
+      seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === v)); });
+    }
+    function applyHero(v) { document.body.setAttribute('data-hero', v); syncSeg('segHero', v); }
+    function applySpeed(v) {
+      var s = SPEED[v] || SPEED.medium, mq = document.querySelector('.marquee');
+      if (mq) { mq.style.setProperty('--mq-a', s[0]); mq.style.setProperty('--mq-b', s[1]); }
+      syncSeg('segSpeed', v);
+    }
+    applyHero(TWEAKS.hero || 'marquee');
+    applySpeed(TWEAKS.marqueeSpeed || 'medium');
+
+    /* ---- Scroll reveal ---- */
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('[data-stagger]').forEach(function (c) {
+      Array.prototype.forEach.call(c.children, function (ch, i) { ch.style.setProperty('--i', i); });
+    });
+    var reveals = document.querySelectorAll('[data-reveal], [data-stagger]');
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    } else {
+      var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      reveals.forEach(function (el) { rio.observe(el); });
+    }
+
+    /* ---- Tweaks host protocol ---- */
+    var panel = document.getElementById('tweaks');
+    window.addEventListener('message', function (e) {
+      var d = e.data || {};
+      if (d.type === '__activate_edit_mode') panel.hidden = false;
+      else if (d.type === '__deactivate_edit_mode') panel.hidden = true;
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+
+    function setKeys(obj) {
+      for (var k in obj) TWEAKS[k] = obj[k];
+      window.parent.postMessage({ type: '__edit_mode_set_keys', edits: obj }, '*');
+    }
+    document.getElementById('segHero').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      applyHero(b.dataset.v); setKeys({ hero: b.dataset.v });
+    });
+    document.getElementById('segSpeed').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      applySpeed(b.dataset.v); setKeys({ marqueeSpeed: b.dataset.v });
+    });
+    document.getElementById('tweaksX').addEventListener('click', function () {
+      panel.hidden = true;
+      window.parent.postMessage({ type: '__edit_mode_dismissed' }, '*');
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var card = document.getElementById('baCard'); if (!card) return;
+    var hinted = false, drag = false;
+    function setPos(x){ var r = card.getBoundingClientRect();
+      var p = Math.max(2, Math.min(98, (x - r.left) / r.width * 100));
+      card.style.setProperty('--pos', p + '%'); }
+    card.addEventListener('pointerdown', function (e){ drag = true; hinted = true; card.style.transition = 'none';
+      try { card.setPointerCapture(e.pointerId); } catch (_) {} setPos(e.clientX); e.preventDefault(); });
+    card.addEventListener('pointermove', function (e){ if (drag) setPos(e.clientX); });
+    window.addEventListener('pointerup', function (){ drag = false; });
+    card.addEventListener('pointercancel', function (){ drag = false; });
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (es){ es.forEach(function (e){ if (e.isIntersecting) {
+        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','64%'); }, 250);
+        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','40%'); }, 800);
+        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','50%'); }, 1400);
+        io.disconnect(); } }); }, { threshold: 0.45 });
+      io.observe(card);
+    }
+  })();
+  </script>
+</body>
+</html>

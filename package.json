@@ -1,0 +1,16 @@
+{
+  "name": "aimage",
+  "version": "1.0.0",
+  "description": "Brand & UI design system for **AImage** — a **full-cycle image agency for fast fashion**. AImage grows **CTR / CR** on apparel, footwear, and swimwear/lingerie listings by generating multiple AI image variants per product, A/B-testing them, and shipping the winner.",
+  "main": "_ds_bundle.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
+}

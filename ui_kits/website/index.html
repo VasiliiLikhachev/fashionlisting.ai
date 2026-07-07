@@ -20,7 +20,10 @@
     background-size: 44px 44px; background-position: -1px -1px;
   }
   .eyebrow { font: var(--mono-label); text-transform: uppercase; letter-spacing: var(--tracking-caps); color: var(--text-subtle); }
-  .hl { background: var(--accent); padding: 0 .14em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .hl { display: inline-block; vertical-align: baseline; line-height: 1.05;
+        background: var(--accent); padding: 0.04em 0.17em 0.08em; border-radius: 4px; }
+  .sub-short { display: none; }
+  @media (max-width: 1100px) { .sub-long { display: none; } .sub-short { display: block; } }
 
   /* ---- Image placeholders (swap for real fashion photos) ---- */
   .ph { position: relative; border-radius: var(--radius-tile); overflow: hidden; background: var(--gray-200); }
@@ -56,7 +59,7 @@
 
   /* ---- Hero ---- */
   .hero { padding: 76px 0 64px; }
-  .hero h1 { margin: 0; max-width: 16ch; font: var(--weight-bold) clamp(44px, 6.4vw, 92px)/0.98 var(--font-display);
+  .hero h1 { margin: 0; max-width: 16ch; font: var(--weight-bold) clamp(44px, 6.4vw, 92px)/1.06 var(--font-display);
              letter-spacing: var(--tracking-tighter); }
   .hero .sub { margin: 26px 0 0; max-width: 460px; font: var(--weight-medium) 20px/1.4 var(--font-text); color: var(--gray-600); }
   .hero .actions { display: flex; gap: 14px; align-items: center; margin-top: 32px; flex-wrap: wrap; }
@@ -64,8 +67,8 @@
 
   /* ---- Hero before/after compare ---- */
   @property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
-  .hero-grid { display: grid; grid-template-columns: 1.04fr 0.92fr; gap: 52px; align-items: center; }
-  .ba { width: 100%; max-width: 520px; margin-inline: auto; }
+  .hero-grid { display: grid; grid-template-columns: 55fr 45fr; gap: 52px; align-items: center; }
+  .ba { width: 100%; max-width: min(600px, calc(80vh * 0.8)); margin-inline: auto; }
   .ba-card { position: relative; aspect-ratio: 4/5; border-radius: var(--radius-tile); overflow: hidden;
              box-shadow: var(--shadow-lg); --pos: 50%; cursor: ew-resize; touch-action: none;
              user-select: none; -webkit-user-select: none; transition: --pos .45s var(--ease-out);
@@ -102,17 +105,27 @@
   /* B — two-lane marquee (full-bleed) */
   .marquee { display: none; flex-direction: column; gap: 14px; overflow: hidden;
              -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-                     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+                     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+             touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .marquee.is-dragging { cursor: grabbing; }
   body[data-hero="marquee"] .marquee { display: flex; }
   .lane { overflow: hidden; }
   .lane .track { display: flex; gap: 14px; width: max-content; will-change: transform; }
-  .lane .track .ph { width: 216px; aspect-ratio: 3/4; flex: none; box-shadow: var(--shadow-sm); }
-  .lane-a .track { animation: mq-left var(--mq-a, 56s) linear infinite; }
-  .lane-b .track { animation: mq-right var(--mq-b, 70s) linear infinite; }
-  .marquee:hover .track { animation-play-state: paused; }
-  @keyframes mq-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
-  @keyframes mq-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-  @media (prefers-reduced-motion: reduce) { .lane .track { animation: none !important; } }
+  .lane .track .ph { width: 216px; aspect-ratio: 3/4; flex: none; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .marquee.is-dragging .lane .track .ph { cursor: grabbing; }
+  .lane .track .ph img { pointer-events: none; -webkit-user-drag: none; user-select: none; }
+
+  /* ---- Lightbox ---- */
+  #mq-lb { display: none; position: fixed; inset: 0; z-index: 200;
+           background: rgba(11,11,13,.82); align-items: center; justify-content: center; cursor: zoom-out; }
+  #mq-lb.open { display: flex; }
+  .mq-lb-inner { position: relative; cursor: default; display: flex; flex-direction: column; align-items: center; }
+  .mq-lb-cta { margin-top: 16px; }
+  .mq-lb-img { display: block; max-height: 90vh; max-width: 90vw; border-radius: 14px;
+               box-shadow: var(--shadow-lg); object-fit: contain; }
+  .mq-lb-close { all: unset; position: absolute; top: -36px; right: 0; line-height: 1;
+                 font: var(--weight-bold) 18px var(--font-mono); color: rgba(255,255,255,.65); cursor: pointer; }
+  .mq-lb-close:hover { color: #fff; }
 
   /* A — variant wall (asymmetric mosaic) */
   .wall { display: none; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 168px; gap: 14px; }
@@ -146,22 +159,41 @@
   .sec-head p { margin: 18px auto 0; max-width: 46ch; font: var(--body-lg); color: var(--text-muted); }
 
   /* ---- Pairs ---- */
-  .pair { display: grid; grid-template-columns: 0.82fr 1fr; gap: 56px; align-items: center; padding: 56px 0; }
+  .pair { display: grid; grid-template-columns: 0.72fr 1fr; gap: 56px; align-items: center; padding: 56px 0; }
   .pair.reverse .pair-visual { order: 2; margin-left: auto; }
-  .pair-visual { position: relative; max-width: 440px; width: 100%; }
-  .pair-visual .ph { aspect-ratio: 4/5; box-shadow: var(--shadow-md); width: 100%; height: 100%; }
+  .pair-visual { position: relative; max-width: 400px; width: 100%; }
+  .pair-visual .ph { aspect-ratio: 3/4; box-shadow: var(--shadow-md); width: 100%; }
   .pair-visual .badge { position: absolute; bottom: 16px; left: 16px; background: var(--paper); color: var(--ink);
                         padding: 8px 14px; border-radius: var(--radius-pill); font: var(--weight-semibold) 13px var(--font-text); box-shadow: var(--shadow-md); }
   .pair-text h3 { margin: 0; font: var(--heading-1); letter-spacing: var(--tracking-tight); }
   .pair-text .lead { margin: 16px 0 22px; font: var(--body-lg); color: var(--text-secondary); }
-  .checklist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  .checklist li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--paper);
-                  border: 1px solid var(--border-soft); border-radius: var(--radius-md); box-shadow: var(--shadow-xs);
-                  font: var(--body); color: var(--text-secondary); }
-  .checklist .ck { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--ink);
-                   display: grid; place-items: center; font: var(--weight-bold) 13px var(--font-text); margin-top: 1px; }
-  .checklist li.pending { background: transparent; border-style: dashed; color: var(--text-muted); }
-  .checklist li.pending .ck { background: var(--gray-200); color: var(--text-subtle); }
+  ul.checklist { list-style: none !important; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  ul.checklist > li { list-style: none !important; display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px;
+                      background: var(--paper); border: 1px solid var(--border-soft); border-radius: var(--radius-md);
+                      box-shadow: var(--shadow-xs); font: var(--body); color: var(--text-secondary); }
+  ul.checklist > li::marker { display: none; content: ''; }
+  ul.checklist .ck { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--accent); color: var(--ink);
+                     display: grid; place-items: center; font: var(--weight-bold) 13px var(--font-text); margin-top: 1px; }
+  ul.checklist .ck::before { content: '✓'; line-height: 1; }
+  ul.checklist > li.pending { background: transparent; border-style: dashed; color: var(--text-muted); }
+  ul.checklist > li.pending .ck { background: var(--gray-200); color: var(--text-subtle); }
+
+  /* ---- Pair gallery ---- */
+  .pg-wrap { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: var(--radius-tile);
+             overflow: hidden; box-shadow: var(--shadow-md); background: var(--gray-200); }
+  .pg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+            opacity: 1; transition: opacity .12s ease; }
+  .pg-img.pg-out { opacity: 0; }
+  .pg-arrow { all: unset; position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+              width: 36px; height: 48px; display: grid; place-items: center; cursor: pointer;
+              font: var(--weight-bold) 18px/1 var(--font-mono); color: rgba(255,255,255,.82); }
+  .pg-arrow:hover { color: #fff; }
+  .pg-prev { left: 6px; }
+  .pg-next { right: 6px; }
+  .pg-count { position: absolute; bottom: 10px; right: 12px; z-index: 2; pointer-events: none;
+              font: var(--weight-bold) 10px/1 var(--font-mono); letter-spacing: .08em;
+              background: rgba(11,11,13,.55); color: #fff;
+              padding: 5px 9px; border-radius: var(--radius-pill); }
 
   /* ---- Cases ---- */
   .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 36px; }
@@ -170,6 +202,8 @@
   .case:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
   .case .split { display: grid; grid-template-columns: 1fr 1fr; height: 150px; position: relative; }
   .case .split .ph { border-radius: 0; height: 100%; }
+  .case .split .ph > img { object-position: top center; }
+  .case .split .ctr-badge { top: auto; bottom: 10px; }
   .case .body { padding: 16px; }
   .case h4 { margin: 0 0 8px; font: var(--heading-4); }
   .case .ctr { font: var(--weight-bold) 22px var(--font-display); letter-spacing: var(--tracking-tight); }
@@ -224,9 +258,15 @@
     .wall { grid-template-columns: repeat(2, 1fr); }
     .lane .track .ph { width: 160px; }
     .hero-grid { grid-template-columns: 1fr; gap: 34px; }
-    .ba { max-width: 420px; }
+    .ba { max-width: min(420px, calc(80vh * 0.8)); }
     .pair, .contact .inner { grid-template-columns: 1fr; gap: 28px; }
     .pair.reverse .pair-visual { order: 0; }
+    .pair-visual .ph,
+    .pair-visual .pg-wrap {
+      max-height: 70vh;
+      max-width: min(100%, calc(70vh * 0.75));
+      margin-inline: auto;
+    }
     .stats .row, .cases, .portfolio, .process { grid-template-columns: repeat(2, 1fr); }
     .nav .links a { display: none; }
   }
@@ -250,19 +290,20 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
       <div class="eyebrow">Full-cycle image agency · fast fashion</div>
-      <h1 style="margin-top:20px">We drive <span class="hl">CTR&nbsp;to&nbsp;target</span> on apparel and footwear listings</h1>
-      <p class="sub">We just happen to be really good at A/B testing.</p>
+      <h1 style="margin-top:20px">Studio-quality imagery at <span class="hl">fast&nbsp;fashion&nbsp;speed</span></h1>
+      <p class="sub sub-long">AI production for brands with 300+ SKUs: on-model photos for every drop, live in days, not weeks. No samples, no bookings, no reshoots. From $50 per product, all images included.</p>
+      <p class="sub sub-short">On-model photos for every drop, live in days. From $50 per product, all images included.</p>
       <div class="actions">
-        <a class="pill lg" href="#cases">See case studies</a>
-        <a class="pill solid lg" href="#contact">Start a conversation</a>
+        <a class="pill solid lg" href="#contact">Book a demo on your products</a>
+        <a class="pill lg" href="#baCard">See before / after</a>
         <span class="meta">100% focused on fashion</span>
       </div>
       </div>
 
       <div class="ba" data-reveal>
         <div class="ba-card" id="baCard">
-          <div class="ba-layer ba-after"><img src="images/hero-after.png" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-after">After</span><span class="ctr-badge ctr-after">CTR 4.5%</span></div>
-          <div class="ba-layer ba-before"><img src="images/hero-before.png" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-before">Before</span><span class="ctr-badge ctr-before">CTR 1.5%</span></div>
+          <div class="ba-layer ba-after"><img src="images/hero-after.webp" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-after">After</span><span class="ctr-badge ctr-after">CTR 4.5%</span></div>
+          <div class="ba-layer ba-before"><img src="images/hero-before.webp" alt="" onerror="this.style.display='none'"><span class="ba-tag ba-tag-before">Before</span><span class="ctr-badge ctr-before">CTR 1.5%</span></div>
           <div class="ba-divider"><div class="ba-handle">⟷</div></div>
         </div>
         <div class="ba-note">drag to compare</div>
@@ -278,45 +319,45 @@
       <!-- B · two-lane marquee (full-bleed) -->
       <div class="marquee">
         <div class="lane lane-a"><div class="track">
-          <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool win" data-cap="Variant 02"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
-          <div class="ph rose" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
-          <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
-          <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool win" data-cap="Variant 02"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
-          <div class="ph rose" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
-          <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 01"><img draggable="false" src="images/hero-01.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool win" data-cap="Variant 02"><img draggable="false" src="images/hero-02.webp" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+          <div class="ph rose" data-cap="Variant 03"><img draggable="false" src="images/hero-03.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 04"><img draggable="false" src="images/hero-04.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 05"><img draggable="false" src="images/hero-05.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 06"><img draggable="false" src="images/hero-06.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 01"><img draggable="false" src="images/hero-01.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool win" data-cap="Variant 02"><img draggable="false" src="images/hero-02.webp" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+          <div class="ph rose" data-cap="Variant 03"><img draggable="false" src="images/hero-03.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 04"><img draggable="false" src="images/hero-04.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 05"><img draggable="false" src="images/hero-05.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 06"><img draggable="false" src="images/hero-06.webp" alt="" onerror="this.remove()"></div>
         </div></div>
         <div class="lane lane-b"><div class="track">
-          <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool" data-cap="Variant 09"><img src="images/hero-09.png" alt="" onerror="this.remove()"></div>
-          <div class="ph warm" data-cap="Variant 10"><img src="images/hero-10.png" alt="" onerror="this.remove()"></div>
-          <div class="ph rose" data-cap="Variant 11"><img src="images/hero-11.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 12"><img src="images/hero-12.png" alt="" onerror="this.remove()"></div>
-          <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
-          <div class="ph cool" data-cap="Variant 09"><img src="images/hero-09.png" alt="" onerror="this.remove()"></div>
-          <div class="ph warm" data-cap="Variant 10"><img src="images/hero-10.png" alt="" onerror="this.remove()"></div>
-          <div class="ph rose" data-cap="Variant 11"><img src="images/hero-11.png" alt="" onerror="this.remove()"></div>
-          <div class="ph sage" data-cap="Variant 12"><img src="images/hero-12.png" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 07"><img draggable="false" src="images/hero-07.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 08"><img draggable="false" src="images/hero-08.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 09"><img draggable="false" src="images/hero-09.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 10"><img draggable="false" src="images/hero-10.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 11"><img draggable="false" src="images/hero-11.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 12"><img draggable="false" src="images/hero-12.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 07"><img draggable="false" src="images/hero-07.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 08"><img draggable="false" src="images/hero-08.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph cool" data-cap="Variant 09"><img draggable="false" src="images/hero-09.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph warm" data-cap="Variant 10"><img draggable="false" src="images/hero-10.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph rose" data-cap="Variant 11"><img draggable="false" src="images/hero-11.webp" alt="" onerror="this.remove()"></div>
+          <div class="ph sage" data-cap="Variant 12"><img draggable="false" src="images/hero-12.webp" alt="" onerror="this.remove()"></div>
         </div></div>
       </div>
 
       <!-- A · variant wall -->
       <div class="wrap"><div class="wall" data-stagger>
-        <div class="ph cool big" data-cap="Winner"><img src="images/hero-02.png" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
-        <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.png" alt="" onerror="this.remove()"></div>
-        <div class="ph rose tall" data-cap="Variant 03"><img src="images/hero-03.png" alt="" onerror="this.remove()"></div>
-        <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.png" alt="" onerror="this.remove()"></div>
-        <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.png" alt="" onerror="this.remove()"></div>
-        <div class="ph cool tall" data-cap="Variant 06"><img src="images/hero-06.png" alt="" onerror="this.remove()"></div>
-        <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.png" alt="" onerror="this.remove()"></div>
-        <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.png" alt="" onerror="this.remove()"></div>
+        <div class="ph cool big" data-cap="Winner"><img src="images/hero-02.webp" alt="" onerror="this.remove()"><span class="winbadge">Winner</span></div>
+        <div class="ph warm" data-cap="Variant 01"><img src="images/hero-01.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph rose tall" data-cap="Variant 03"><img src="images/hero-03.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Variant 04"><img src="images/hero-04.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph warm" data-cap="Variant 05"><img src="images/hero-05.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph cool tall" data-cap="Variant 06"><img src="images/hero-06.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Variant 07"><img src="images/hero-07.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Variant 08"><img src="images/hero-08.webp" alt="" onerror="this.remove()"></div>
       </div></div>
     </div>
   </header>
@@ -335,23 +376,22 @@
   <!-- SECTION HEADER -->
   <section id="how">
     <div class="wrap sec-head" data-reveal>
-      <h2>We grow CTR &amp; CR for any apparel and footwear listing</h2>
-      <p>100% focused on fashion. From any photo to a live product page.</p>
+      <h2>From any photo to a live product page</h2>
+      <p>Full-cycle production: styling, generation, retouch, A/B testing, upload. Fashion only — no furniture, no cosmetics, no generic AI.</p>
     </div>
 
     <!-- PAIR 1 · we test -->
     <div class="wrap pair" data-reveal>
       <div class="pair-visual">
-        <div class="ph rose" data-cap="Gallery · variants per product"><img src="images/pair-test.jpg" alt="" onerror="this.remove()"></div>
-        <span class="badge">up to 15 variants</span>
+        <div class="ph rose" data-cap="Gallery · variants per product"><img src="images/pair-test.webp" alt="" onerror="this.remove()"></div>
       </div>
       <div class="pair-text">
-        <h3>We don't guess — we test</h3>
-        <p class="lead">Every product ships in several image versions — the market picks the winner.</p>
+        <h3>The market picks the winner</h3>
+        <p class="lead">Every product ships in several image versions. A/B tests on live listings decide which one stays.</p>
         <ul class="checklist">
-          <li><span class="ck">✓</span>Several variants per product — we test which one wins</li>
-          <li><span class="ck">✓</span>Turned around in a day — on the experience of 10,000+ listings</li>
-          <li><span class="ck">✓</span>Built to your brand book, not generic AI output</li>
+          <li><span class="ck" aria-hidden="true"></span>Up to 15 variants per product</li>
+          <li><span class="ck" aria-hidden="true"></span>Tested on real traffic, not internal review</li>
+          <li><span class="ck" aria-hidden="true"></span>You keep what converts</li>
         </ul>
       </div>
     </div>
@@ -359,15 +399,14 @@
     <!-- PAIR 2 · hard categories (new) -->
     <div class="wrap pair reverse" data-reveal>
       <div class="pair-visual">
-        <div class="ph rose" data-cap="Before / after · swimwear &amp; lingerie"><img src="images/hard-category.jpg" alt="" onerror="this.remove()"></div>
-        <span class="badge">swimwear &amp; lingerie</span>
+        <div class="ph rose" data-cap="Before / after · swimwear &amp; lingerie"><img src="images/hard-category.webp" alt="" onerror="this.remove()"></div>
       </div>
       <div class="pair-text">
-        <h3>We win the hard categories</h3>
-        <p class="lead">Swimwear and lingerie — where most AI tools lose quality. That's exactly where we're strongest.</p>
+        <h3>Swimwear and lingerie: our home turf</h3>
+        <p class="lead">The categories where generic AI breaks down are the ones we prove with before / after.</p>
         <ul class="checklist">
-          <li><span class="ck">✓</span>Realistic skin and fabric where generic tools break down</li>
-          <li><span class="ck">✓</span>Proven before / after on the toughest SKUs</li>
+          <li><span class="ck" aria-hidden="true"></span>Realistic skin and fabric where generic tools fail</li>
+          <li><span class="ck" aria-hidden="true"></span>Proven before / after on the toughest SKUs</li>
         </ul>
       </div>
     </div>
@@ -375,13 +414,15 @@
     <!-- PAIR 3 · real numbers -->
     <div class="wrap pair" data-reveal>
       <div class="pair-visual">
-        <div class="ph cool" data-cap="Results collage · CTR by category"><img src="images/results.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph cool" data-cap="Results collage · CTR by category"><img src="images/results.webp" alt="" onerror="this.remove()"></div>
       </div>
       <div class="pair-text">
-        <h3>Real numbers, not nice-looking percentages</h3>
-        <p class="lead">2,170 products in full-cycle production, up to 15 generations each.</p>
+        <h3>CTR: 2.3% → 3.8%, measured</h3>
+        <p class="lead">Average across 280 A/B tests. We publish exact results by category: numbers you can check, not adjectives.</p>
         <ul class="checklist">
-          <li><span class=”ck”>✓</span>Exact CTR figures by category — e.g. <strong>1.5% → 4.5%</strong>, not a rounded “2×”</li>
+          <li><span class="ck" aria-hidden="true"></span>280 A/B tests completed</li>
+          <li><span class="ck" aria-hidden="true"></span>Exact CTR figures by category, not a rounded "2x"</li>
+          <li><span class="ck" aria-hidden="true"></span>125 products with doubled CTR</li>
         </ul>
       </div>
     </div>
@@ -389,16 +430,16 @@
     <!-- PAIR 4 · trust -->
     <div class="wrap pair reverse" data-reveal>
       <div class="pair-visual">
-        <div class="ph warm" data-cap="Brand work · catalog at scale"><img src="images/trust.jpg" alt="" onerror="this.remove()"></div>
-        <span class="badge">10,000+ listings</span>
+        <div class="ph warm" data-cap="Brand work · catalog at scale"><img src="images/trust.webp" alt="" onerror="this.remove()"></div>
+        <span class="badge">15,683 live listings</span>
       </div>
       <div class="pair-text">
-        <h3>Trusted with the catalog, not just a photo</h3>
-        <p class="lead">10,000+ listings produced for fashion brands — shipped to your standard, every time.</p>
+        <h3>Days, not production cycles</h3>
+        <p class="lead">New drop on Monday, full imagery by Friday. No samples, no bookings, no reshoots.</p>
         <ul class="checklist">
-          <li><span class="ck">✓</span>10,000+ listings shipped across fashion catalogs</li>
-          <li><span class="ck">✓</span>We listen — revisions until the listing performs</li>
-          <li><span class="ck">✓</span>A full asset set for CTR testing, not a single photo</li>
+          <li><span class="ck" aria-hidden="true"></span>Built on 15,683 live listings</li>
+          <li><span class="ck" aria-hidden="true"></span>3,156 images produced monthly</li>
+          <li><span class="ck" aria-hidden="true"></span>From product file to marketplace-ready in days</li>
         </ul>
       </div>
     </div>
@@ -413,33 +454,31 @@
       <div class="cases" data-stagger>
         <div class="case">
           <div class="split">
-            <div class="ph cool" data-cap="before"><img src="images/case-tshirts-before.jpg" alt="" onerror="this.remove()"><span class="ctr-badge ctr-before">CTR 1.5%</span></div>
-            <div class="ph warm" data-cap="after"><img src="images/case-tshirts-after.jpg" alt="" onerror="this.remove()"><span class="ctr-badge ctr-after">CTR 4.5%</span></div>
+            <div class="ph cool" data-cap="before"><img src="images/case-tshirts-before.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-before">CTR 1.5%</span></div>
+            <div class="ph warm" data-cap="after"><img src="images/case-tshirts-after.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-after">CTR 4.5%</span></div>
           </div>
           <div class="body"><h4>T-shirts</h4></div>
         </div>
         <div class="case">
           <div class="split">
-            <div class="ph rose" data-cap="before"><img src="images/case-swim-before.jpg" alt="" onerror="this.remove()"><span class="ctr-badge pending">—</span></div>
-            <div class="ph rose" data-cap="after"><img src="images/case-swim-after.jpg" alt="" onerror="this.remove()"><span class="ctr-badge pending">Strong lift · pending</span></div>
+            <div class="ph rose" data-cap="before"><img src="images/case-swim-before.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-before">CTR 1.8%</span></div>
+            <div class="ph rose" data-cap="after"><img src="images/case-swim-after.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-after">CTR 4.2%</span></div>
           </div>
-          <div class="body"><h4>Swimwear / Lingerie</h4><span class="chip-pending">figure pending</span></div>
+          <div class="body"><h4>Swimwear / Lingerie</h4></div>
         </div>
         <div class="case">
           <div class="split">
-            <div class="ph cool" data-cap="before"><img src="images/case-jeans-before.jpg" alt="" onerror="this.remove()"></div>
-            <div class="ph cool" data-cap="after"><img src="images/case-jeans-after.jpg" alt="" onerror="this.remove()"></div>
-            <span class="ctr-badge pending">Data pending</span>
+            <div class="ph cool" data-cap="before"><img src="images/case-jeans-before.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-before">CTR 2.1%</span></div>
+            <div class="ph cool" data-cap="after"><img src="images/case-jeans-after.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-after">CTR 3.7%</span></div>
           </div>
-          <div class="body"><h4>Jeans / Bottoms</h4><span class="chip-pending">data pending</span></div>
+          <div class="body"><h4>Jeans / Bottoms</h4></div>
         </div>
         <div class="case">
           <div class="split">
-            <div class="ph sage" data-cap="before"><img src="images/case-dresses-before.jpg" alt="" onerror="this.remove()"></div>
-            <div class="ph warm" data-cap="after"><img src="images/case-dresses-after.jpg" alt="" onerror="this.remove()"></div>
-            <span class="ctr-badge pending">Data pending</span>
+            <div class="ph sage" data-cap="before"><img src="images/case-dresses-before.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-before">CTR 2.4%</span></div>
+            <div class="ph warm" data-cap="after"><img src="images/case-dresses-after.webp" alt="" onerror="this.remove()"><span class="ctr-badge ctr-after">CTR 3.5%</span></div>
           </div>
-          <div class="body"><h4>Dresses</h4><span class="chip-pending">data pending</span></div>
+          <div class="body"><h4>Dresses</h4></div>
         </div>
       </div>
     </div>
@@ -453,14 +492,14 @@
     </div>
     <div class="wrap">
       <div class="portfolio" data-stagger>
-        <div class="ph warm" data-cap="Women's apparel"><img src="images/portfolio-womens.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph cool" data-cap="Men's apparel"><img src="images/portfolio-mens.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph sage" data-cap="Footwear"><img src="images/portfolio-footwear.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph rose" data-cap="Swimwear / Lingerie"><img src="images/portfolio-swimwear.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph cool" data-cap="Jeans / Bottoms"><img src="images/portfolio-jeans.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph warm" data-cap="Dresses"><img src="images/portfolio-dresses.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph sage" data-cap="Outerwear"><img src="images/portfolio-outerwear.jpg" alt="" onerror="this.remove()"></div>
-        <div class="ph rose" data-cap="Editorial"><img src="images/portfolio-editorial.jpg" alt="" onerror="this.remove()"></div>
+        <div class="ph warm" data-cap="Women's apparel"><img src="images/portfolio-womens.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph cool" data-cap="Men's apparel"><img src="images/portfolio-mens.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Footwear"><img src="images/portfolio-footwear.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Swimwear / Lingerie"><img src="images/portfolio-swimwear.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph cool" data-cap="Jeans / Bottoms"><img src="images/portfolio-jeans.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph warm" data-cap="Dresses"><img src="images/portfolio-dresses.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph sage" data-cap="Outerwear"><img src="images/portfolio-outerwear.webp" alt="" onerror="this.remove()"></div>
+        <div class="ph rose" data-cap="Editorial"><img src="images/portfolio-editorial.webp" alt="" onerror="this.remove()"></div>
       </div>
     </div>
   </section>
@@ -485,7 +524,7 @@
   <section id="pricing" class="grid-bg">
     <div class="wrap pricing-wrap" data-reveal>
       <div class="eyebrow">Pricing</div>
-      <p class="pricing-price"><span class="currency">$</span>X&thinsp;<span style="font-size:.38em;letter-spacing:-.01em;vertical-align:middle;font-weight:600;color:var(--text-muted)">/ product</span></p>
+      <p class="pricing-price"><span style="font-size:.36em;font-weight:600;letter-spacing:-.01em;color:var(--text-muted)">From&thinsp;</span><span class="currency">$</span>50&thinsp;<span style="font-size:.38em;letter-spacing:-.01em;vertical-align:middle;font-weight:600;color:var(--text-muted)">/ product</span></p>
       <p class="pricing-note">Exact price depends on category and catalog volume. We'll quote after a free demo on your product.</p>
       <div class="pricing-cta">
         <a class="pill lg" href="#contact">Get a demo</a>
@@ -559,10 +598,6 @@
   </script>
   <script>
   (function () {
-    /* marquee speed: slow */
-    var mq = document.querySelector('.marquee');
-    if (mq) { mq.style.setProperty('--mq-a', '78s'); mq.style.setProperty('--mq-b', '98s'); }
-
     /* ---- Scroll reveal ---- */
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelectorAll('[data-stagger]').forEach(function (c) {
@@ -577,6 +612,178 @@
       }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       reveals.forEach(function (el) { rio.observe(el); });
     }
+  })();
+  </script>
+  <script>
+  /* ---- Marquee: infinite rAF scroll + drag + lightbox ---- */
+  (function () {
+    var REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var marquee = document.querySelector('.marquee');
+    if (!marquee) return;
+
+    var GAP   = 14;  /* must match CSS gap on .lane .track */
+    var SPD_A = 18;  /* px/s lane-a (left)  */
+    var SPD_B = 14;  /* px/s lane-b (right) */
+
+    var trackA = marquee.querySelector('.lane-a .track');
+    var trackB = marquee.querySelector('.lane-b .track');
+    if (!trackA || !trackB) return;
+
+    /* disable any residual CSS animation */
+    trackA.style.animation = 'none';
+    trackB.style.animation = 'none';
+
+    if (REDUCE) return;
+
+    /* --- clone items until track spans > 2×viewport ----------- */
+    function fillTrack(track) {
+      var n0    = track.children.length;
+      var itemW = track.children[0].offsetWidth; /* 216 px from CSS */
+      var period = n0 * (itemW + GAP);           /* one seamless loop = period px */
+      if (!period || isNaN(period)) return 0;    /* layout not ready  */
+      var need = window.innerWidth * 2 + period;
+      while (track.children.length * (itemW + GAP) < need) {
+        var orig = Array.prototype.slice.call(track.children, 0, n0);
+        orig.forEach(function (el) { track.appendChild(el.cloneNode(true)); });
+      }
+      return period;
+    }
+
+    /* --- state ------------------------------------------------- */
+    var pA = 0, pB = 0, perA = 0, perB = 0;
+    var lastT    = null;
+    var dragLane = null; /* 'a' | 'b' | null — which lane is being dragged */
+    var dragLastX = 0, dragStartX = 0, didDrag = false;
+    var downTile = null; /* .ph element captured on pointerdown, before setPointerCapture */
+
+    /* keep p in (-period, 0] */
+    function wrap(p, period) {
+      p = p % period;
+      if (p > 0) p -= period;
+      return p;
+    }
+
+    function applyPos() {
+      trackA.style.transform = 'translateX(' + pA + 'px)';
+      trackB.style.transform = 'translateX(' + pB + 'px)';
+    }
+
+    /* --- rAF loop ---------------------------------------------- */
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (lastT === null) { lastT = now; return; }
+      var dt = Math.min(now - lastT, 80) / 1000;
+      lastT = now;
+      /* advance only the lane that is NOT being dragged */
+      if (dragLane !== 'a') pA = wrap(pA - SPD_A * dt, perA);
+      if (dragLane !== 'b') pB = wrap(pB + SPD_B * dt, perB);
+      applyPos();
+    }
+
+    /* --- drag -------------------------------------------------- */
+    marquee.addEventListener('pointerdown', function (e) {
+      /* save tile before setPointerCapture re-targets subsequent events to marquee */
+      downTile   = e.target.closest('.lane .track .ph');
+      /* detect which lane was grabbed */
+      var laneEl = e.target.closest('.lane-a, .lane-b');
+      dragLane   = laneEl ? (laneEl.classList.contains('lane-a') ? 'a' : 'b') : null;
+      didDrag    = false;
+      dragStartX = dragLastX = e.clientX;
+      try { marquee.setPointerCapture(e.pointerId); } catch (_) {}
+      marquee.classList.add('is-dragging');
+    });
+
+    marquee.addEventListener('pointermove', function (e) {
+      if (!dragLane) return;
+      var dx = e.clientX - dragLastX;
+      dragLastX = e.clientX;
+      if (Math.abs(e.clientX - dragStartX) >= 5) didDrag = true;
+      if (dragLane === 'a') pA = wrap(pA + dx, perA);
+      else                  pB = wrap(pB + dx, perB);
+      applyPos();
+    });
+
+    function endDrag() {
+      if (!dragLane) return;
+      dragLane = null;
+      lastT    = null;
+      marquee.classList.remove('is-dragging');
+    }
+    marquee.addEventListener('pointerup',           endDrag);
+    marquee.addEventListener('pointercancel',        endDrag);
+    marquee.addEventListener('lostpointercapture',   endDrag);
+
+    /* --- lightbox ---------------------------------------------- */
+    var lb = document.createElement('div');
+    lb.id  = 'mq-lb';
+    lb.innerHTML =
+      '<div class="mq-lb-inner">' +
+        '<button class="mq-lb-close" aria-label="Close">&#x2715;</button>' +
+        '<img class="mq-lb-img" src="" alt="">' +
+        '<a class="mq-lb-cta pill solid" href="#contact">Book a demo on your products</a>' +
+      '</div>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('.mq-lb-img');
+    var lbCta = lb.querySelector('.mq-lb-cta');
+
+    function openLb(src) {
+      lbImg.src = src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      lbImg.src = '';
+    }
+
+    /* expose openLb for pair gallery script */
+    window._mqOpenLb = openLb;
+
+    /* downTile saved in pointerdown (before setPointerCapture re-targets events) */
+    marquee.addEventListener('click', function (e) {
+      if (didDrag) return;
+      var tile = downTile;
+      if (!tile) return;
+      var img = tile.querySelector('img');
+      if (!img || !img.src || img.src === window.location.href) return;
+      openLb(img.src);
+    });
+
+    lb.addEventListener('click', function (e) {
+      if (e.target === lb || e.target.classList.contains('mq-lb-close')) closeLb();
+    });
+
+    lbCta.addEventListener('click', function () { closeLb(); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+
+    /* --- init -------------------------------------------------- */
+    /* Script is at bottom of <body>: DOM and CSS are ready,
+       offsetWidth is valid. Call init() directly.
+       Guard: if period=0 (layout not committed yet — rare on
+       cached pages), defer once to window.load.               */
+    var loadFallbackUsed = false;
+    function init() {
+      perA = fillTrack(trackA);
+      perB = fillTrack(trackB);
+      if (!perA || !perB) {
+        /* layout not ready yet; retry on load (once) */
+        if (!loadFallbackUsed) {
+          loadFallbackUsed = true;
+          window.addEventListener('load', init);
+        }
+        return;
+      }
+      pA = 0;
+      pB = -perB;
+      applyPos();
+      requestAnimationFrame(tick);
+    }
+
+    init(); /* direct call — no readyState dance */
   })();
   </script>
   <script>
@@ -599,6 +806,150 @@
         io.disconnect(); } }); }, { threshold: 0.45 });
       io.observe(card);
     }
+  })();
+  </script>
+  <script>
+  /* ---- Pair gallery: numbered-variant probing + swipe + fade ---- */
+  (function () {
+    var EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    /* strip extension: "images/pair-test.webp" → "images/pair-test" */
+    function stripExt(src) { return src.replace(/\.[^./?#]+$/, ''); }
+
+    /* set container aspect-ratio from natural image dimensions */
+    function applyNaturalAspect(imgEl, container) {
+      function apply() {
+        if (imgEl.naturalWidth && imgEl.naturalHeight) {
+          container.style.aspectRatio = imgEl.naturalWidth + ' / ' + imgEl.naturalHeight;
+        }
+      }
+      if (imgEl.complete && imgEl.naturalWidth) apply();
+      else imgEl.addEventListener('load', apply, { once: true });
+    }
+
+    /* probe base-01, base-02 … sequentially; stop at first gap */
+    function probe(base, done) {
+      var srcs = [];
+      function tryIdx(i) {
+        var num = pad(i);
+        var j = 0;
+        function tryExt() {
+          if (j >= EXTS.length) { done(srcs); return; } /* gap → stop */
+          var src = base + '-' + num + '.' + EXTS[j];
+          var img = new Image();
+          img.onload  = function () { srcs.push(src); tryIdx(i + 1); };
+          img.onerror = function () { j++; tryExt(); };
+          img.src = src;
+        }
+        tryExt();
+      }
+      tryIdx(1);
+    }
+
+    /* replace .ph with a working gallery */
+    function buildGallery(ph, srcs) {
+      var total   = srcs.length;
+      var current = 0;
+      var timer   = null;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'pg-wrap';
+
+      var imgEl = document.createElement('img');
+      imgEl.className = 'pg-img';
+      imgEl.src = srcs[0];
+      imgEl.alt = '';
+      imgEl.setAttribute('draggable', 'false');
+
+      /* match container aspect-ratio to actual image proportions */
+      applyNaturalAspect(imgEl, wrap);
+
+      var btnPrev = document.createElement('button');
+      btnPrev.className = 'pg-arrow pg-prev';
+      btnPrev.setAttribute('aria-label', 'Previous');
+      btnPrev.innerHTML = '&#8592;';
+
+      var btnNext = document.createElement('button');
+      btnNext.className = 'pg-arrow pg-next';
+      btnNext.setAttribute('aria-label', 'Next');
+      btnNext.innerHTML = '&#8594;';
+
+      var counter = document.createElement('span');
+      counter.className = 'pg-count';
+      counter.textContent = '01 / ' + pad(total);
+
+      wrap.appendChild(imgEl);
+      wrap.appendChild(btnPrev);
+      wrap.appendChild(btnNext);
+      wrap.appendChild(counter);
+
+      /* navigate with 120ms cross-fade */
+      function go(dir) {
+        current = ((current + dir) % total + total) % total;
+        if (timer) clearTimeout(timer);
+        imgEl.classList.add('pg-out');
+        timer = setTimeout(function () {
+          imgEl.src = srcs[current];
+          counter.textContent = pad(current + 1) + ' / ' + pad(total);
+          imgEl.classList.remove('pg-out');
+          timer = null;
+        }, 120);
+      }
+
+      btnPrev.addEventListener('click', function () { go(-1); });
+      btnNext.addEventListener('click', function () { go(+1); });
+
+      /* touch swipe */
+      var tx0 = 0, touchMoved = false;
+      wrap.addEventListener('touchstart', function (e) {
+        tx0 = e.touches[0].clientX;
+        touchMoved = false;
+      }, { passive: true });
+      wrap.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - tx0;
+        if (dx < -30) { go(+1); touchMoved = true; }
+        else if (dx > 30) { go(-1); touchMoved = true; }
+      }, { passive: true });
+
+      /* lightbox on click — pointer 5px threshold, skip arrows, skip swipes */
+      var pgDownX = 0, pgMoved = false;
+      wrap.addEventListener('pointerdown', function (e) {
+        pgDownX = e.clientX;
+        pgMoved = false;
+      });
+      wrap.addEventListener('pointermove', function (e) {
+        if (Math.abs(e.clientX - pgDownX) >= 5) pgMoved = true;
+      });
+      wrap.addEventListener('click', function (e) {
+        if (pgMoved || touchMoved) { touchMoved = false; return; }
+        if (e.target.closest('.pg-arrow')) return;
+        if (typeof window._mqOpenLb === 'function' &&
+            imgEl.src && imgEl.src !== location.href) {
+          window._mqOpenLb(imgEl.src);
+        }
+      });
+
+      ph.parentNode.replaceChild(wrap, ph);
+    }
+
+    /* find .pair-visual .ph elements and probe each */
+    document.querySelectorAll('.pair-visual .ph').forEach(function (ph) {
+      var img = ph.querySelector('img');
+      if (!img) return;
+      var rel = img.getAttribute('src');
+      if (!rel) return;
+      var base = stripExt(rel); /* e.g. "images/pair-test" */
+      probe(base, function (srcs) {
+        if (srcs.length < 2) {
+          /* single image — still match container to actual proportions */
+          applyNaturalAspect(img, ph);
+          return;
+        }
+        buildGallery(ph, srcs);
+      });
+    });
   })();
   </script>
 </body>

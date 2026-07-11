@@ -18,7 +18,27 @@
       "Bash(pkill -f \"vercel --yes\")",
       "Bash(du -sh \"/c/Users/lihac/Downloads/1builds/Aimage/ui_kits/website/images/hero-\"*)",
       "Bash(awk '{sum += $1} END {print sum \"K total hero images\"}')",
-      "Bash(du -sh \"/c/Users/lihac/Downloads/1builds/Aimage/ui_kits/website/images/\"*)"
+      "Bash(du -sh \"/c/Users/lihac/Downloads/1builds/Aimage/ui_kits/website/images/\"*)",
+      "Bash(python:*)",
+      "Bash(node -e ':*)",
+      "Bash(npm list:*)",
+      "Bash(node -e \"const s=require\\('sharp'\\);console.log\\(s.versions\\)\")",
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(node scripts/optimize-images.js --dry)",
+      "Bash(node scripts/optimize-images.js)",
+      "Bash(ls *.png *.jpg)",
+      "Bash(rm -f *.png *.jpg)",
+      "Bash(du -sh \"C:/Users/lihac/Downloads/1builds/Aimage/\"*)",
+      "Bash(cp hard-category-01.webp hard-category.webp)",
+      "Bash(cp results-01.webp results.webp)",
+      "Bash(cp trust-01.webp trust.webp)",
+      "Bash(node:*)",
+      "Bash(rm portfolio-dresses.png portfolio-editorial.png portfolio-jeans.png portfolio-outerwear.png portfolio-swimwear.png)",
+      "Bash(ls *.png)",
+      "Bash(vercel deploy:*)",
+      "Bash(ls -lh \"C:\\\\Users\\\\lihac\\\\Downloads\\\\1builds\\\\Aimage\\\\favicon\"* \"C:\\\\Users\\\\lihac\\\\Downloads\\\\1builds\\\\Aimage\\\\apple-touch-icon.png\")",
+      "Bash(ls -lh \"/c/Users/lihac/Downloads/1builds/Aimage/favicon\"* \"/c/Users/lihac/Downloads/1builds/Aimage/apple-touch-icon.png\")"
     ]
   }
 }

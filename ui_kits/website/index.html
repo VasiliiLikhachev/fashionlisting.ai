@@ -1,10 +1,20 @@
-<!-- @dsCard group="Website" viewport="1320x820" name="AImage — Landing" subtitle="Full-cycle image agency for fast fashion. Built from the wireframe in the AImage style." -->
+<!-- @dsCard group="Website" viewport="1320x820" name="fashionlisting — Landing" subtitle="Full-cycle image agency for fast fashion." -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AImage — Full-cycle image agency for fast fashion</title>
+<title>fashionlisting — Full-cycle image agency for fast fashion</title>
+<meta name="description" content="Studio-quality on-model fashion imagery at fast fashion speed. AI production for brands with 300+ SKUs. From $50 per product.">
+<meta property="og:title"       content="fashionlisting — Full-cycle image agency for fast fashion">
+<meta property="og:description" content="Studio-quality on-model fashion imagery at fast fashion speed. AI production for brands with 300+ SKUs. From $50 per product.">
+<meta property="og:site_name"   content="fashionlisting">
+<meta property="og:image"       content="/images/og-image.png">
+<meta property="og:type"        content="website">
+<link rel="icon"             type="image/svg+xml" href="/favicon.svg">
+<link rel="icon"             type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="shortcut icon"    href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180"    href="/apple-touch-icon.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../../styles.css">
 <style>
@@ -86,6 +96,7 @@
             text-transform: uppercase; padding: 5px 9px; border-radius: var(--radius-pill); pointer-events: none; }
   .ba-tag-before { left: 12px; bottom: 12px; background: rgba(11,11,13,.6); color: #fff; }
   .ba-tag-after  { right: 12px; top: 12px; background: var(--accent); color: var(--ink); }
+  .ba-card .ba-tag, .ba-card .ctr-badge { transition: opacity 0.2s var(--ease-out); }
   .ctr-badge { position: absolute; top: 10px; left: 10px; z-index: 3; pointer-events: none;
                font: var(--weight-bold) 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
                background: var(--accent); color: var(--ink); padding: 5px 9px; border-radius: var(--radius-pill); }
@@ -120,9 +131,15 @@
            background: rgba(11,11,13,.82); align-items: center; justify-content: center; cursor: zoom-out; }
   #mq-lb.open { display: flex; }
   .mq-lb-inner { position: relative; cursor: default; display: flex; flex-direction: column; align-items: center; }
-  .mq-lb-cta { margin-top: 16px; }
+  .mq-lb-cta { margin-top: 16px; background: var(--accent) !important; color: var(--ink) !important; }
+  .mq-lb-cta:hover { background: var(--accent-hover) !important; }
+  .mq-lb-split { display: none; gap: 6px; max-height: 82vh; max-width: 90vw; }
+  .mq-lb-split img { flex: 1; min-width: 0; max-height: 82vh; width: auto; object-fit: cover;
+                     border-radius: 14px; box-shadow: var(--shadow-lg); display: block; }
   .mq-lb-img { display: block; max-height: 90vh; max-width: 90vw; border-radius: 14px;
                box-shadow: var(--shadow-lg); object-fit: contain; }
+  .portfolio .ph { cursor: zoom-in; }
+  .cases .case { cursor: zoom-in; }
   .mq-lb-close { all: unset; position: absolute; top: -36px; right: 0; line-height: 1;
                  font: var(--weight-bold) 18px var(--font-mono); color: rgba(255,255,255,.65); cursor: pointer; }
   .mq-lb-close:hover { color: #fff; }
@@ -196,11 +213,11 @@
               padding: 5px 9px; border-radius: var(--radius-pill); }
 
   /* ---- Cases ---- */
-  .cases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding-top: 36px; }
+  .cases { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding-top: 36px; }
   .case { background: var(--paper); border: 1px solid var(--border-soft); border-radius: var(--radius-card); overflow: hidden;
           box-shadow: var(--shadow-sm); transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
   .case:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-  .case .split { display: grid; grid-template-columns: 1fr 1fr; height: 150px; position: relative; }
+  .case .split { display: grid; grid-template-columns: 1fr 1fr; height: 260px; position: relative; }
   .case .split .ph { border-radius: 0; height: 100%; }
   .case .split .ph > img { object-position: top center; }
   .case .split .ctr-badge { top: auto; bottom: 10px; }
@@ -267,14 +284,15 @@
       max-width: min(100%, calc(70vh * 0.75));
       margin-inline: auto;
     }
-    .stats .row, .cases, .portfolio, .process { grid-template-columns: repeat(2, 1fr); }
+    .stats .row, .portfolio, .process { grid-template-columns: repeat(2, 1fr); }
+    .cases { grid-template-columns: 1fr; }
     .nav .links a { display: none; }
   }
 </style>
 </head>
 <body data-hero="marquee">
   <nav class="nav">
-    <a class="brand" href="#top">AImage</a>
+    <a class="brand" href="#top">fashionlisting</a>
     <div class="links">
       <a href="#how">Approach</a>
       <a href="#cases">Cases</a>
@@ -553,7 +571,7 @@
 
   <footer>
     <div class="wrap frow">
-      <span class="brand">AImage</span>
+      <span class="brand">fashionlisting</span>
       <span class="meta">Full-cycle image agency for fast fashion · © 2026</span>
     </div>
   </footer>
@@ -720,14 +738,30 @@
       '<div class="mq-lb-inner">' +
         '<button class="mq-lb-close" aria-label="Close">&#x2715;</button>' +
         '<img class="mq-lb-img" src="" alt="">' +
-        '<a class="mq-lb-cta pill solid" href="#contact">Book a demo on your products</a>' +
+        '<div class="mq-lb-split">' +
+          '<img class="mq-lb-split-l" src="" alt="">' +
+          '<img class="mq-lb-split-r" src="" alt="">' +
+        '</div>' +
+        '<a class="mq-lb-cta pill" href="#contact">Book a demo on your products</a>' +
       '</div>';
     document.body.appendChild(lb);
-    var lbImg = lb.querySelector('.mq-lb-img');
-    var lbCta = lb.querySelector('.mq-lb-cta');
+    var lbImg   = lb.querySelector('.mq-lb-img');
+    var lbSplit = lb.querySelector('.mq-lb-split');
+    var lbSplitL = lb.querySelector('.mq-lb-split-l');
+    var lbSplitR = lb.querySelector('.mq-lb-split-r');
+    var lbCta   = lb.querySelector('.mq-lb-cta');
 
-    function openLb(src) {
-      lbImg.src = src;
+    function openLb(src, src2) {
+      if (src2) {
+        lbImg.style.display = 'none';
+        lbSplit.style.display = 'flex';
+        lbSplitL.src = src;
+        lbSplitR.src = src2;
+      } else {
+        lbSplit.style.display = 'none';
+        lbImg.style.display = '';
+        lbImg.src = src;
+      }
       lb.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -735,6 +769,8 @@
       lb.classList.remove('open');
       document.body.style.overflow = '';
       lbImg.src = '';
+      lbSplitL.src = '';
+      lbSplitR.src = '';
     }
 
     /* expose openLb for pair gallery script */
@@ -790,20 +826,59 @@
   (function () {
     var card = document.getElementById('baCard'); if (!card) return;
     var hinted = false, drag = false;
-    function setPos(x){ var r = card.getBoundingClientRect();
+
+    var tagBefore = card.querySelector('.ba-tag-before');
+    var tagAfter  = card.querySelector('.ba-tag-after');
+    var ctrBefore = card.querySelector('.ctr-badge.ctr-before');
+    var ctrAfter  = card.querySelector('.ctr-badge.ctr-after');
+
+    /* hide a badge when its section is narrower than THRESH % */
+    var THRESH = 15;
+
+    function updateBadges(p) {
+      var vis = p >= THRESH ? '' : '0';
+      var vio = p <= (100 - THRESH) ? '' : '0';
+      if (tagBefore) tagBefore.style.opacity = vis;
+      if (ctrBefore) ctrBefore.style.opacity = vis;
+      if (tagAfter)  tagAfter.style.opacity  = vio;
+      if (ctrAfter)  ctrAfter.style.opacity  = vio;
+    }
+
+    function setPos(x) {
+      var r = card.getBoundingClientRect();
       var p = Math.max(2, Math.min(98, (x - r.left) / r.width * 100));
-      card.style.setProperty('--pos', p + '%'); }
-    card.addEventListener('pointerdown', function (e){ drag = true; hinted = true; card.style.transition = 'none';
-      try { card.setPointerCapture(e.pointerId); } catch (_) {} setPos(e.clientX); e.preventDefault(); });
-    card.addEventListener('pointermove', function (e){ if (drag) setPos(e.clientX); });
-    window.addEventListener('pointerup', function (){ drag = false; });
-    card.addEventListener('pointercancel', function (){ drag = false; });
+      card.style.setProperty('--pos', p + '%');
+      updateBadges(p);
+    }
+
+    /* used by hint animation so badges track the animated position */
+    function hintPos(pStr) {
+      card.style.setProperty('--pos', pStr);
+      updateBadges(parseFloat(pStr));
+    }
+
+    card.addEventListener('pointerdown', function (e) {
+      drag = true; hinted = true; card.style.transition = 'none';
+      try { card.setPointerCapture(e.pointerId); } catch (_) {}
+      setPos(e.clientX); e.preventDefault();
+    });
+    card.addEventListener('pointermove', function (e) { if (drag) setPos(e.clientX); });
+    window.addEventListener('pointerup',  function ()  { drag = false; });
+    card.addEventListener('pointercancel', function () { drag = false; });
+
+    updateBadges(50); /* initial state at default --pos: 50% */
+
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var io = new IntersectionObserver(function (es){ es.forEach(function (e){ if (e.isIntersecting) {
-        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','64%'); }, 250);
-        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','40%'); }, 800);
-        setTimeout(function(){ if(!hinted) card.style.setProperty('--pos','50%'); }, 1400);
-        io.disconnect(); } }); }, { threshold: 0.45 });
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            setTimeout(function () { if (!hinted) hintPos('64%'); }, 250);
+            setTimeout(function () { if (!hinted) hintPos('40%'); }, 800);
+            setTimeout(function () { if (!hinted) hintPos('50%'); }, 1400);
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.45 });
       io.observe(card);
     }
   })();
@@ -948,6 +1023,39 @@
           return;
         }
         buildGallery(ph, srcs);
+      });
+    });
+  })();
+  </script>
+  <script>
+  /* ---- Portfolio + Cases lightbox ---- */
+  (function () {
+    function waitForLb(cb) {
+      if (typeof window._mqOpenLb === 'function') { cb(); return; }
+      window.addEventListener('load', function () { cb(); }, { once: true });
+    }
+
+    waitForLb(function () {
+      /* Portfolio — 8 static tiles, no drag */
+      document.querySelectorAll('.portfolio .ph').forEach(function (ph) {
+        ph.addEventListener('click', function () {
+          var img = ph.querySelector('img');
+          if (!img || !img.src || img.src === location.href) return;
+          window._mqOpenLb(img.src);
+        });
+      });
+
+      /* Results by category — split before/after in one lightbox frame */
+      document.querySelectorAll('.cases .case').forEach(function (caseEl) {
+        caseEl.addEventListener('click', function () {
+          var imgs = caseEl.querySelectorAll('.split .ph img');
+          var srcs = [];
+          imgs.forEach(function (img) {
+            if (img.src && img.src !== location.href) srcs.push(img.src);
+          });
+          if (srcs.length === 0) return;
+          window._mqOpenLb(srcs[0], srcs[1] || null);
+        });
       });
     });
   })();

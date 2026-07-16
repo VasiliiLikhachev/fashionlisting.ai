@@ -1137,10 +1137,10 @@
         btn.textContent = 'Sending…';
         showState(null);
 
-        fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode:   'no-cors',          // Apps Script не отдаёт CORS-заголовки
-          body:   JSON.stringify({ name: name, email: email, catalog: catalog, timeline: timeline })
+        var params = new URLSearchParams({ name: name, email: email, catalog: catalog, timeline: timeline }).toString();
+        fetch(SCRIPT_URL + '?' + params, {
+          method: 'GET',
+          mode:   'no-cors'
         })
         .then(function () {
           // no-cors → ответ непрозрачный, resolve = сеть отработала

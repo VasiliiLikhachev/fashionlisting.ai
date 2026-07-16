@@ -18,6 +18,16 @@
 <link rel="icon"             type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="shortcut icon"    href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180"    href="/apple-touch-icon.png">
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K5GGH6W7T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-K5GGH6W7T7', {
+    debug_mode: location.hostname === 'localhost'
+  });
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../../styles.css">
 <style>
@@ -1061,6 +1071,54 @@
         });
       });
     });
+  })();
+  </script>
+
+  <!-- GA4 events -->
+  <script>
+  (function () {
+    // cta_book_demo — hero
+    var heroBook = document.querySelector('.hero-copy a.pill.solid');
+    if (heroBook) heroBook.addEventListener('click', function () {
+      gtag('event', 'cta_book_demo', { location: 'hero' });
+    });
+
+    // cta_book_demo — pricing
+    var pricingBook = document.querySelector('.pricing-cta a');
+    if (pricingBook) pricingBook.addEventListener('click', function () {
+      gtag('event', 'cta_book_demo', { location: 'pricing' });
+    });
+
+    // cta_book_demo — lightbox (делегация: кнопка создаётся динамически)
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('.mq-lb-cta')) {
+        gtag('event', 'cta_book_demo', { location: 'lightbox' });
+      }
+    });
+
+    // cta_before_after — hero
+    var baBtn = document.querySelector('.hero-copy a[href="#baCard"]');
+    if (baBtn) baBtn.addEventListener('click', function () {
+      gtag('event', 'cta_before_after');
+    });
+
+    // form_submit — встраиваем в существующий submit-listener (onsubmit="return false" остаётся)
+    var form = document.querySelector('.contact .form');
+    if (form) form.addEventListener('submit', function () {
+      gtag('event', 'form_submit', { form_name: 'contact' });
+    });
+
+    // scroll_to_form — один раз за сессию через IntersectionObserver
+    var contactSection = document.getElementById('contact');
+    if (contactSection && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          gtag('event', 'scroll_to_form');
+          io.disconnect();
+        }
+      }, { threshold: 0.2 });
+      io.observe(contactSection);
+    }
   })();
   </script>
 </body>

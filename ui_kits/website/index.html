@@ -1102,11 +1102,61 @@
       gtag('event', 'cta_before_after');
     });
 
-    // form_submit — встраиваем в существующий submit-listener (onsubmit="return false" остаётся)
+    // form_submit + отправка в Google Sheets
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzcXbbtTByXX6PuENNlffldRAaMRKd7IepUCs87SDfgjVeu0nMrlPfUqltmh3G9mUbA/exec';
     var form = document.querySelector('.contact .form');
-    if (form) form.addEventListener('submit', function () {
-      gtag('event', 'form_submit', { form_name: 'contact' });
-    });
+    if (form) {
+      var btn = form.querySelector('button[type="submit"]');
+
+      function showState(state, msg) {
+        // убираем предыдущее сообщение
+        var old = form.querySelector('.form-msg');
+        if (old) old.remove();
+        if (!msg) return;
+        var el = document.createElement('p');
+        el.className = 'form-msg';
+        el.style.cssText = 'margin:12px 0 0;font-size:14px;line-height:1.4;' +
+          (state === 'error' ? 'color:#c0392b' : 'color:#27ae60');
+        el.textContent = msg;
+        form.appendChild(el);
+      }
+
+      form.addEventListener('submit', function (e) {
+        var inputs = form.querySelectorAll('input, select');
+        var name     = inputs[0].value.trim();
+        var email    = inputs[1].value.trim();
+        var catalog  = inputs[2].value.trim();
+        var timeline = inputs[3].value;
+
+        if (!name || !email) {
+          showState('error', 'Please fill in your name and email.');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        showState(null);
+
+        fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode:   'no-cors',          // Apps Script не отдаёт CORS-заголовки
+          body:   JSON.stringify({ name: name, email: email, catalog: catalog, timeline: timeline })
+        })
+        .then(function () {
+          // no-cors → ответ непрозрачный, resolve = сеть отработала
+          gtag('event', 'form_submit', { form_name: 'contact' });
+          form.reset();
+          btn.disabled = false;
+          btn.textContent = 'Send';
+          showState('ok', 'Got it! We\'ll come back to you shortly.');
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Send';
+          showState('error', 'Something went wrong. Please email us directly: lihachevvasily@gmail.com');
+        });
+      });
+    }
 
     // scroll_to_form — один раз за сессию через IntersectionObserver
     var contactSection = document.getElementById('contact');
